@@ -1,0 +1,59 @@
+# Protected domains. With pfBlockerNG wildcard blocking, listing one of these
+# would block the whole site and every subdomain, so the build never publishes
+# an entry that IS one of them. Their subdomains (for example ads.example.com)
+# can still be blocked. Entries that are a public suffix (com, co.uk,
+# github.io, blogspot.com ...) are dropped automatically from the Public
+# Suffix List, so they don't need to be listed here.
+akamai.net
+akamaiedge.net
+akamaihd.net
+amazon.com
+amazonaws.com
+apple.com
+azure.com
+azureedge.net
+bing.com
+cdn.cloudflare.net
+cloudflare.com
+cloudfront.net
+discord.com
+dropbox.com
+duckduckgo.com
+facebook.com
+fastly.net
+github.com
+githubusercontent.com
+gmail.com
+google.com
+googleapis.com
+googleusercontent.com
+googlevideo.com
+gstatic.com
+icloud.com
+instagram.com
+linkedin.com
+live.com
+microsoft.com
+microsoftonline.com
+mozilla.org
+msftconnecttest.com
+netflix.com
+office.com
+office365.com
+outlook.com
+paypal.com
+pfsense.org
+netgate.com
+reddit.com
+skype.com
+spotify.com
+twitch.tv
+whatsapp.com
+whatsapp.net
+wikipedia.org
+windows.com
+windowsupdate.com
+x.com
+yahoo.com
+youtube.com
+zoom.us

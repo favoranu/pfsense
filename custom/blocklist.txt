@@ -1,0 +1,4 @@
+# Your own domains to block, one per line. They go into every tier
+# (lite, standard, strict) and into custom.txt.
+# Example:
+# ads.example.com
