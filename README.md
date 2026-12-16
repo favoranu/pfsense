@@ -5,7 +5,7 @@ pfSense personal enhancements for protection.
 ## Favoranu Shield: free DNSBL lists for pfBlockerNG
 
 Favoranu Shield is a free, open DNS blocklist project built for pfBlockerNG.
-It combines 37 openly licensed sources and runs them through its own
+It combines 35 openly licensed sources and runs them through its own
 scoring, filtering and tiering, then publishes ready-to-use lists every 6 hours.
 It's free for everyone, forever: a public repo, scheduled GitHub Actions and
 `raw.githubusercontent.com` links, with no servers and no cost.
@@ -124,7 +124,7 @@ Shield is a separate project and does not use HaGeZi's lists.
 
 Thanks to every upstream source listed in
 [`config/sources.json`](config/sources.json), including AdAway, EasyList and
-EasyPrivacy, abuse.ch URLhaus and ThreatFox, The Block List Project,
+EasyPrivacy, The Block List Project,
 ShadowWhisperer, Université Toulouse Capitole's UT1 blacklists, Phishing.Database,
 WindowsSpyBlocker, Perflyst, durablenapkin and NoCoin.
 

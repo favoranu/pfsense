@@ -59,10 +59,6 @@
               "https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/master/AmazonFireTV.txt",
               "https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/master/android-tracking.txt"]},
 
-    {"id": "urlhaus", "category": "malware", "weight": 2, "format": "hosts", "license": "CC0-1.0", "homepage": "https://urlhaus.abuse.ch/",
-     "urls": ["https://urlhaus.abuse.ch/downloads/hostfile/"]},
-    {"id": "threatfox", "category": "malware", "weight": 2, "format": "hosts", "license": "CC0-1.0", "homepage": "https://threatfox.abuse.ch/",
-     "urls": ["https://threatfox.abuse.ch/downloads/hostfile/"]},
     {"id": "blp_ransomware", "category": "malware", "weight": 2, "format": "domains", "license": "Unlicense", "homepage": "https://github.com/blocklistproject/Lists",
      "urls": ["https://raw.githubusercontent.com/blocklistproject/Lists/master/alt-version/ransomware-nl.txt"]},
     {"id": "sw_malware", "category": "malware", "weight": 1, "format": "domains", "license": "Unlicense", "homepage": "https://github.com/ShadowWhisperer/BlockLists",
