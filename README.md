@@ -1,6 +1,6 @@
 # pfsense
 
-pfSense personal enhancements for protection.
+pfSense personal enhancements for protection via pfBlockerNG.
 
 ## Favoranu Shield: free DNSBL lists for pfBlockerNG
 
