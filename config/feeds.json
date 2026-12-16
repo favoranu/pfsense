@@ -1,0 +1,33 @@
+{
+  "base_url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/",
+  "feeds": [
+    {"id": "hagezi_light",        "source": "light-onlydomains.txt",        "header": "HaGeZi_Light",        "group": "Core (pick ONE)",          "description": "Light: basic ad/tracker blocking, almost no false positives"},
+    {"id": "hagezi_multi",        "source": "multi-onlydomains.txt",        "header": "HaGeZi_Normal",       "group": "Core (pick ONE)",          "description": "Normal: all-round protection"},
+    {"id": "hagezi_pro",          "source": "pro-onlydomains.txt",          "header": "HaGeZi_Pro",          "group": "Core (pick ONE)",          "description": "Pro: extended protection (HaGeZi's recommendation)"},
+    {"id": "hagezi_pro_plus",     "source": "pro.plus-onlydomains.txt",     "header": "HaGeZi_ProPlus",      "group": "Core (pick ONE)",          "description": "Pro++: maximum protection, some false positives"},
+    {"id": "hagezi_ultimate",     "source": "ultimate-onlydomains.txt",     "header": "HaGeZi_Ultimate",     "group": "Core (pick ONE)",          "description": "Ultimate: aggressive, expect to allowlist things"},
+    {"id": "hagezi_tif",          "source": "tif-onlydomains.txt",          "header": "HaGeZi_TIF",          "group": "Threat Intelligence (pick ONE)", "description": "Threat Intelligence Feeds, full: malware, phishing, scams, C2"},
+    {"id": "hagezi_tif_medium",   "source": "tif.medium-onlydomains.txt",   "header": "HaGeZi_TIF_Medium",   "group": "Threat Intelligence (pick ONE)", "description": "Threat Intelligence Feeds, medium"},
+    {"id": "hagezi_tif_mini",     "source": "tif.mini-onlydomains.txt",     "header": "HaGeZi_TIF_Mini",     "group": "Threat Intelligence (pick ONE)", "description": "Threat Intelligence Feeds, mini"},
+    {"id": "hagezi_fake",         "source": "fake-onlydomains.txt",         "header": "HaGeZi_Fake",         "group": "Add-ons",                  "description": "Fake shops, scams, fake news, rip-offs"},
+    {"id": "hagezi_popupads",     "source": "popupads-onlydomains.txt",     "header": "HaGeZi_PopupAds",     "group": "Add-ons",                  "description": "Pop-up ads"},
+    {"id": "hagezi_doh_vpn_proxy",  "source": "doh-vpn-proxy-bypass-onlydomains.txt", "header": "HaGeZi_DoH_VPN_Proxy", "group": "Add-ons", "description": "Encrypted DNS / VPN / TOR / proxy bypass"},
+    {"id": "hagezi_dyndns",       "source": "dyndns-onlydomains.txt",       "header": "HaGeZi_DynDNS",       "group": "Add-ons",                  "description": "Dynamic DNS services often abused by malware"},
+    {"id": "hagezi_hoster",       "source": "hoster-onlydomains.txt",       "header": "HaGeZi_Hoster",       "group": "Add-ons",                  "description": "Badware hosters"},
+    {"id": "hagezi_urlshortener", "source": "urlshortener-onlydomains.txt", "header": "HaGeZi_URLShortener", "group": "Add-ons",                  "description": "Link shorteners"},
+    {"id": "hagezi_gambling",     "source": "gambling-onlydomains.txt",     "header": "HaGeZi_Gambling",     "group": "Add-ons",                  "description": "Gambling"},
+    {"id": "hagezi_nsfw",         "source": "nsfw-onlydomains.txt",         "header": "HaGeZi_NSFW",         "group": "Add-ons",                  "description": "Adult content"},
+    {"id": "hagezi_anti_piracy",  "source": "anti.piracy-onlydomains.txt",  "header": "HaGeZi_AntiPiracy",   "group": "Add-ons",                  "description": "Piracy sites"},
+    {"id": "hagezi_native_amazon",  "source": "native.amazon-onlydomains.txt",  "header": "HaGeZi_Amazon",   "group": "Native device trackers",   "description": "Amazon device telemetry"},
+    {"id": "hagezi_native_apple",   "source": "native.apple-onlydomains.txt",   "header": "HaGeZi_Apple",    "group": "Native device trackers",   "description": "Apple telemetry"},
+    {"id": "hagezi_native_huawei",  "source": "native.huawei-onlydomains.txt",  "header": "HaGeZi_Huawei",   "group": "Native device trackers",   "description": "Huawei telemetry"},
+    {"id": "hagezi_native_lgwebos", "source": "native.lgwebos-onlydomains.txt", "header": "HaGeZi_LGwebOS",  "group": "Native device trackers",   "description": "LG webOS TV telemetry"},
+    {"id": "hagezi_native_oppo_realme", "source": "native.oppo-realme-onlydomains.txt", "header": "HaGeZi_OppoRealme", "group": "Native device trackers", "description": "OPPO / Realme telemetry"},
+    {"id": "hagezi_native_roku",    "source": "native.roku-onlydomains.txt",    "header": "HaGeZi_Roku",     "group": "Native device trackers",   "description": "Roku telemetry"},
+    {"id": "hagezi_native_samsung", "source": "native.samsung-onlydomains.txt", "header": "HaGeZi_Samsung",  "group": "Native device trackers",   "description": "Samsung telemetry"},
+    {"id": "hagezi_native_tiktok",  "source": "native.tiktok-onlydomains.txt",  "header": "HaGeZi_TikTok",   "group": "Native device trackers",   "description": "TikTok fingerprinting / tracking"},
+    {"id": "hagezi_native_vivo",    "source": "native.vivo-onlydomains.txt",    "header": "HaGeZi_Vivo",     "group": "Native device trackers",   "description": "Vivo telemetry"},
+    {"id": "hagezi_native_windows", "source": "native.winoffice-onlydomains.txt", "header": "HaGeZi_WinOffice", "group": "Native device trackers", "description": "Windows / Office telemetry"},
+    {"id": "hagezi_native_xiaomi",  "source": "native.xiaomi-onlydomains.txt",  "header": "HaGeZi_Xiaomi",   "group": "Native device trackers",   "description": "Xiaomi telemetry"}
+  ]
+}

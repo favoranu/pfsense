@@ -1,0 +1,71 @@
+name: Update DNSBL feeds
+
+# Rebuilds the pfBlockerNG feeds from HaGeZi and publishes them to the
+# `dnsbl` branch, which pfBlockerNG reads through raw.githubusercontent.com.
+on:
+  schedule:
+    - cron: "23 */6 * * *"   # every 6 hours (UTC)
+  workflow_dispatch:          # "Run workflow" button on the Actions tab
+  push:
+    branches: [main]
+    paths:
+      - "config/feeds.json"
+      - "custom/**"
+      - "scripts/build_dnsbl.py"
+      - ".github/workflows/update-dnsbl.yml"
+  pull_request:               # build-only check, nothing is published
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-dnsbl-${{ github.event_name == 'pull_request' && github.ref || 'publish' }}
+  cancel-in-progress: false
+
+env:
+  PUBLISH_BRANCH: dnsbl
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v6
+
+      - name: Fetch the currently published feeds (fallback if a download fails)
+        run: |
+          if git ls-remote --exit-code --heads origin "$PUBLISH_BRANCH" >/dev/null; then
+            git fetch --depth 1 origin "$PUBLISH_BRANCH"
+            mkdir -p "$RUNNER_TEMP/previous"
+            git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/previous"
+          fi
+
+      - name: Build feeds
+        run: |
+          python3 scripts/build_dnsbl.py \
+            --out "$RUNNER_TEMP/out" \
+            --previous "$RUNNER_TEMP/previous" \
+            --repo "$GITHUB_REPOSITORY" \
+            --branch "$PUBLISH_BRANCH"
+
+      - name: Publish to the dnsbl branch
+        if: github.event_name != 'pull_request'
+        working-directory: ${{ runner.temp }}/out
+        run: |
+          # Skip the push when no domain changed (ignores the Built/version header lines).
+          if [ -d "$RUNNER_TEMP/previous" ] && \
+             diff -rq -I '^#' "$RUNNER_TEMP/previous" . >/dev/null 2>&1; then
+            echo "No list changes since the last publish."
+            exit 0
+          fi
+          # The branch is a single commit, replaced each run, so the repository
+          # does not grow by ~60 MB of list history every few hours.
+          git init -q -b "$PUBLISH_BRANCH"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Update DNSBL feeds $(date -u '+%Y-%m-%d %H:%M UTC')"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:$PUBLISH_BRANCH"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

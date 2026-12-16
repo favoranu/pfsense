@@ -1,0 +1,5 @@
+# Domains to REMOVE from every published HaGeZi feed (one per line, exact match).
+# Useful when a list blocks something you need. Changes publish on the next run
+# (pushing this file to main triggers a rebuild right away).
+# Example:
+# example.com

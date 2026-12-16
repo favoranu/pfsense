@@ -1,0 +1,4 @@
+# Your own domains to block, one per line. Published as custom_blocklist.txt
+# on the dnsbl branch (Header/Label: Custom_Blocklist in pfBlockerNG).
+# Example:
+# ads.example.com
