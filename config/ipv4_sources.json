@@ -1,0 +1,78 @@
+{
+  "_comment": "Upstream sources for Favoranu Shield IPv4. Only sources whose license allows redistribution are used (CC0, Unlicense, MIT, BSD). weight: 2 = curated / high confidence, 1 = broad. An entry's score in a category is the sum of the weights of the sources listing it. max_prefix: the broadest network a source may contribute (default 24, so /24); anything broader is dropped, because a wide network (for example a whole hosting provider) would block real sites.",
+  "user_agent": "favoranu-shield-builder/1.0 (+https://github.com/favoranu/pfsense)",
+  "categories": {
+    "attackers":   {"header": "ShieldIP_Attackers", "direction": "inbound",
+                    "description": "Hosts seen brute-forcing, exploiting or attacking honeypots and servers"},
+    "c2":          {"header": "ShieldIP_C2",        "direction": "outbound",
+                    "description": "Malware command-and-control, botnet controllers and malware hosting"},
+    "scanners":    {"header": "ShieldIP_Scanners",  "direction": "inbound",
+                    "description": "Mass internet scanners (research, commercial and unknown)"},
+    "tor":         {"header": "ShieldIP_Tor",       "direction": "inbound",
+                    "description": "Tor exit relays (traffic from the Tor network to your services)"},
+    "proxies":     {"header": "ShieldIP_Proxies",   "direction": "inbound",
+                    "description": "Open proxies and VPN exits seen connecting to honeypots"}
+  },
+  "tiers": {
+    "lite":     {"header": "ShieldIP_Lite",     "description": "Attackers confirmed by several sources, plus high-confidence C2 servers. Fewest false positives.",
+                 "rules": {"attackers": 3, "c2": 2}},
+    "standard": {"header": "ShieldIP_Standard", "description": "Recommended. Attackers confirmed by a curated source or two broad ones, plus high-confidence C2 servers.",
+                 "rules": {"attackers": 2, "c2": 2}},
+    "strict":   {"header": "ShieldIP_Strict",   "description": "Every attacker, C2 server and mass scanner any source lists. Maximum blocking, expect to allowlist.",
+                 "rules": {"attackers": 1, "c2": 1, "scanners": 1}}
+  },
+  "sources": [
+    {"id": "shadowwhisperer_threats", "category": "attackers", "weight": 2, "license": "Unlicense",
+     "homepage": "https://github.com/ShadowWhisperer/IPs",
+     "urls": ["https://raw.githubusercontent.com/ShadowWhisperer/IPs/master/Lists/Threats"]},
+    {"id": "ipsum_2plus", "category": "attackers", "weight": 1, "license": "Unlicense",
+     "homepage": "https://github.com/stamparm/ipsum", "note": "IPs on 2+ of IPsum's 30+ lists",
+     "urls": ["https://raw.githubusercontent.com/stamparm/ipsum/master/levels/2.txt"]},
+    {"id": "ipsum_4plus", "category": "attackers", "weight": 1, "license": "Unlicense",
+     "homepage": "https://github.com/stamparm/ipsum", "note": "IPs on 4+ lists; adds to ipsum_2plus, so they score 2",
+     "urls": ["https://raw.githubusercontent.com/stamparm/ipsum/master/levels/4.txt"]},
+    {"id": "romainmarcoux_inbound", "category": "attackers", "weight": 1, "license": "MIT",
+     "homepage": "https://github.com/romainmarcoux/malicious-ip", "note": "the 131k IPs seen on the most sources",
+     "urls": ["https://raw.githubusercontent.com/romainmarcoux/malicious-ip/main/full-aa.txt"]},
+    {"id": "cps_collected", "category": "attackers", "weight": 1, "license": "MIT",
+     "homepage": "https://github.com/CriticalPathSecurity/Public-Intelligence-Feeds",
+     "urls": ["https://raw.githubusercontent.com/CriticalPathSecurity/Public-Intelligence-Feeds/master/cps-collected-iocs.txt"]},
+
+    {"id": "threatfox", "category": "c2", "weight": 2, "license": "CC0-1.0 (data, abuse.ch) / BSD-3-Clause (mirror)",
+     "homepage": "https://github.com/elliotwutingfeng/ThreatFox-IOC-IPs",
+     "urls": ["https://raw.githubusercontent.com/elliotwutingfeng/ThreatFox-IOC-IPs/main/ips.txt"]},
+    {"id": "cps_cobaltstrike", "category": "c2", "weight": 2, "license": "MIT",
+     "homepage": "https://github.com/CriticalPathSecurity/Public-Intelligence-Feeds",
+     "urls": ["https://raw.githubusercontent.com/CriticalPathSecurity/Public-Intelligence-Feeds/master/cps_cobaltstrike_ip.txt"]},
+    {"id": "romainmarcoux_outbound", "category": "c2", "weight": 1, "license": "MIT",
+     "homepage": "https://github.com/romainmarcoux/malicious-outgoing-ip",
+     "urls": ["https://raw.githubusercontent.com/romainmarcoux/malicious-outgoing-ip/main/full-outgoing-ip-aa.txt"]},
+
+    {"id": "maltrail_scanners", "category": "scanners", "weight": 2, "license": "MIT",
+     "homepage": "https://github.com/stamparm/maltrail",
+     "urls": ["https://raw.githubusercontent.com/stamparm/maltrail/master/data/mass_scanner.txt",
+              "https://raw.githubusercontent.com/stamparm/maltrail/master/data/mass_scanner_cidr.txt"]},
+    {"id": "shadowwhisperer_scanners", "category": "scanners", "weight": 2, "license": "Unlicense",
+     "homepage": "https://github.com/ShadowWhisperer/IPs",
+     "urls": ["https://raw.githubusercontent.com/ShadowWhisperer/IPs/master/Lists/Scanners"]},
+    {"id": "shadowwhisperer_probes", "category": "scanners", "weight": 1, "license": "Unlicense",
+     "homepage": "https://github.com/ShadowWhisperer/IPs", "note": "hosts that probed honeypots 5+ times without connecting",
+     "urls": ["https://raw.githubusercontent.com/ShadowWhisperer/IPs/master/Lists/Probes"]},
+
+    {"id": "tor_exits", "category": "tor", "weight": 2, "license": "CC0-1.0 (Tor Project metrics data)",
+     "homepage": "https://check.torproject.org/",
+     "urls": ["https://check.torproject.org/torbulkexitlist"]},
+
+    {"id": "shadowwhisperer_tunnels", "category": "proxies", "weight": 1, "license": "Unlicense",
+     "homepage": "https://github.com/ShadowWhisperer/IPs",
+     "urls": ["https://raw.githubusercontent.com/ShadowWhisperer/IPs/master/Lists/Tunnels"]}
+  ],
+  "protected_sources": [
+    {"id": "github", "format": "github_meta", "keys": ["web", "api", "git", "packages", "pages", "importer"],
+     "url": "https://api.github.com/meta", "note": "GitHub itself, so the lists can always be downloaded"},
+    {"id": "cloudflare", "format": "plain", "url": "https://www.cloudflare.com/ips-v4", "note": "shared CDN and proxy addresses"},
+    {"id": "fastly", "format": "fastly_json", "url": "https://api.fastly.com/public-ip-list", "note": "shared CDN addresses"},
+    {"id": "public_dns", "format": "plain", "url": "https://raw.githubusercontent.com/ShadowWhisperer/IPs/master/Lists/DNS",
+     "note": "common public DNS resolvers"}
+  ]
+}

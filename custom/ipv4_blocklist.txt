@@ -1,0 +1,3 @@
+# IPv4 addresses or networks to ADD to every IPv4 tier and to custom.txt, one
+# per line, for example "203.0.113.7" or "198.51.100.0/24".
+# Pushing a change to main rebuilds the lists right away.

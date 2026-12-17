@@ -116,7 +116,97 @@ MIT sources, add their license text to [`licenses/`](licenses/). Then run
 `python3 scripts/build_dnsbl.py --docs-only` to refresh the source
 definitions.
 
-### Credits
+## Favoranu Shield IPv4: free IP blocklists for pfBlockerNG
+
+The IPv4 counterpart of the DNSBL lists, for pfBlockerNG's **IP > IPv4**
+feeds. It uses the same approach: openly licensed sources, its own consensus
+scoring, tiers and categories, strict safety filters, and a rebuild every 6
+hours published to the **`ipv4` branch**.
+
+**Copy-paste source definitions (URL + Header/Label + action): [PFBLOCKERNG_SOURCES_IPV4.md](PFBLOCKERNG_SOURCES_IPV4.md)**
+
+Live stats and the change history:
+[STATS.md](https://github.com/favoranu/pfsense/blob/ipv4/STATS.md) and
+[CHANGELOG.md](https://github.com/favoranu/pfsense/blob/ipv4/CHANGELOG.md).
+
+### The IPv4 lists
+
+| Tier | Size (Dec 2026) | Use it when |
+|---|---:|---|
+| `ShieldIP_Lite` | ~50k entries | You want almost no false positives |
+| `ShieldIP_Standard` | ~82k entries | **Recommended** for most networks |
+| `ShieldIP_Strict` | ~240k entries | You want maximum blocking and will allowlist when needed |
+
+Category lists, to add on top of a tier or use on their own:
+
+| List | Direction | What it blocks |
+|---|---|---|
+| `ShieldIP_Attackers` | Inbound | Hosts seen brute-forcing, exploiting or attacking honeypots and servers |
+| `ShieldIP_C2` | Outbound | Malware command-and-control, botnet controllers and malware hosting |
+| `ShieldIP_Scanners` | Inbound | Mass internet scanners (in Strict, not in Lite or Standard) |
+| `ShieldIP_Tor` | Inbound | Tor exit relays (in no tier) |
+| `ShieldIP_Proxies` | Inbound | Open proxies and VPN exits seen connecting to honeypots (in no tier) |
+
+### What keeps it safe
+
+- **Consensus scoring.** As with DNSBL, every source has a weight (2 curated,
+  1 broad) and an address's score is the sum of the sources that list it.
+  Lite needs a score of 3 for attackers; Standard needs 2. C2 servers need a
+  curated source (such as ThreatFox) in both.
+- **Never blocks what must keep working.** Private, loopback, CGNAT,
+  multicast, documentation and other reserved ranges are cut out of every
+  list. So are major public DNS resolvers (Cloudflare, Google, Quad9,
+  OpenDNS, AdGuard, NextDNS and more), the DNS root servers, the shared CDN
+  ranges of Cloudflare and Fastly, and GitHub, so pfBlockerNG can always
+  download these lists. The Cloudflare, Fastly, GitHub and resolver ranges are
+  refreshed from their official lists every run, on top of the static
+  [`config/ipv4_protected.txt`](config/ipv4_protected.txt). A listed network
+  that overlaps a protected one is trimmed around it, not published whole.
+- **No huge blocks.** A source may only contribute networks of /24 or
+  smaller. A wider line (a whole hosting provider, for example) is dropped
+  and counted in the stats, so one bad upstream line can't cut you off from
+  thousands of real sites.
+- **Compact lists.** Overlapping and adjacent entries are merged into the
+  fewest CIDR networks.
+- **Same guards as DNSBL.** A failed or gutted source falls back to its last
+  good copy, and a list that shrinks by more than 30% is held back.
+
+### Set it up in pfBlockerNG (IPv4)
+
+1. **Firewall > pfBlockerNG > IP**: make sure the Inbound interface is your
+   WAN and the Outbound interface is your LAN(s), and save.
+2. **Firewall > pfBlockerNG > IP > IPv4 > Add**. Name the alias
+   `FavoranuShield_Both` and set **Action** to `Deny Both`. Add your tier
+   (and `ShieldIP_Custom` if you use it) as source rows from
+   [PFBLOCKERNG_SOURCES_IPV4.md](PFBLOCKERNG_SOURCES_IPV4.md): Format `Auto`,
+   State `ON`, Source = the URL, Header/Label = the label.
+3. Optional: add a second alias `FavoranuShield_In` with **Action**
+   `Deny Inbound` for the inbound-only add-ons (scanners, Tor, proxies).
+4. Set **Update frequency** to every 4 or 8 hours, save, then run
+   **Firewall > pfBlockerNG > Update > Force Reload: IP**.
+
+Spamhaus DROP is not included because its terms don't allow
+redistribution. pfBlockerNG offers it directly under **Feeds** if you want it
+alongside these lists.
+
+### IPv4 build, allow and block lists
+
+[`update-ipv4.yml`](.github/workflows/update-ipv4.yml) runs every 6 hours,
+on demand (**Actions > Update Favoranu Shield IPv4 lists > Run workflow**),
+and whenever the IPv4 config, custom lists or build scripts change on `main`.
+It runs [`scripts/build_ipv4.py`](scripts/build_ipv4.py) with the sources in
+[`config/ipv4_sources.json`](config/ipv4_sources.json).
+
+- [`custom/ipv4_allowlist.txt`](custom/ipv4_allowlist.txt): addresses or
+  networks to remove from every IPv4 list.
+- [`custom/ipv4_blocklist.txt`](custom/ipv4_blocklist.txt): addresses or
+  networks to add to every IPv4 tier and to `custom.txt`.
+
+To add an IPv4 source, add an entry to `config/ipv4_sources.json` with its
+URLs, category, weight and license (same license rules as DNSBL: no GPL-only
+or NC sources), then run `python3 scripts/build_ipv4.py --docs-only`.
+
+## Credits
 
 Inspired by [HaGeZi's DNS Blocklists](https://github.com/hagezi/dns-blocklists),
 whose tiered approach to DNS blocking set the bar for this project. Favoranu
@@ -126,10 +216,13 @@ Thanks to every upstream source listed in
 [`config/sources.json`](config/sources.json), including AdAway, EasyList and
 EasyPrivacy, The Block List Project,
 ShadowWhisperer, Université Toulouse Capitole's UT1 blacklists, Phishing.Database,
-WindowsSpyBlocker, Perflyst, durablenapkin and NoCoin.
+WindowsSpyBlocker, Perflyst, durablenapkin and NoCoin. The IPv4 lists build on
+[`config/ipv4_sources.json`](config/ipv4_sources.json): ShadowWhisperer's
+honeypot feeds, IPsum and Maltrail, ThreatFox by abuse.ch, Critical Path
+Security, Romain Marcoux's malicious IP lists and the Tor Project.
 
-### License
+## License
 
-- The compiled lists on the `dnsbl` branch: **CC BY-SA 4.0**. Each upstream
-  source keeps its own license (see `NOTICE.md` on that branch).
+- The compiled lists on the `dnsbl` and `ipv4` branches: **CC BY-SA 4.0**.
+  Each upstream source keeps its own license (see `NOTICE.md` on each branch).
 - The scripts, workflow and config in this repo: **MIT**, see [`LICENSE`](LICENSE).

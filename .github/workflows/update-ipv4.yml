@@ -1,0 +1,75 @@
+name: Update Favoranu Shield IPv4 lists
+
+# Rebuilds the Favoranu Shield IPv4 lists from their open sources and
+# publishes them to the `ipv4` branch, which pfBlockerNG reads through
+# raw.githubusercontent.com.
+on:
+  schedule:
+    - cron: "53 */6 * * *"   # every 6 hours (UTC), 30 minutes after the DNSBL build
+  workflow_dispatch:          # "Run workflow" button on the Actions tab
+  push:
+    branches: [main]
+    paths:
+      - "config/ipv4_sources.json"
+      - "config/ipv4_protected.txt"
+      - "custom/ipv4_allowlist.txt"
+      - "custom/ipv4_blocklist.txt"
+      - "licenses/**"
+      - "scripts/build_ipv4.py"
+      - "scripts/build_dnsbl.py"
+      - ".github/workflows/update-ipv4.yml"
+  pull_request:               # build-only check, nothing is published
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-ipv4-${{ github.event_name == 'pull_request' && github.ref || 'publish' }}
+  cancel-in-progress: false
+
+env:
+  PUBLISH_BRANCH: ipv4
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v6
+
+      - name: Run unit tests
+        run: python3 -m unittest discover tests
+
+      - name: Fetch the currently published lists (cache, fallbacks and changelog)
+        run: |
+          if git ls-remote --exit-code --heads origin "$PUBLISH_BRANCH" >/dev/null; then
+            git fetch --depth 1 origin "$PUBLISH_BRANCH"
+            mkdir -p "$RUNNER_TEMP/previous"
+            git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/previous"
+          fi
+
+      - name: Build lists
+        id: build
+        run: |
+          python3 scripts/build_ipv4.py \
+            --out "$RUNNER_TEMP/out" \
+            --previous "$RUNNER_TEMP/previous" \
+            --repo "$GITHUB_REPOSITORY" \
+            --branch "$PUBLISH_BRANCH"
+
+      - name: Publish to the ipv4 branch
+        if: github.event_name != 'pull_request' && steps.build.outputs.changed == 'true'
+        working-directory: ${{ runner.temp }}/out
+        run: |
+          # The branch is a single commit, replaced each run, so the repository
+          # does not grow by hundreds of MB of list history every few hours.
+          # Match the repository's object format (this repo uses SHA-256).
+          git init -q -b "$PUBLISH_BRANCH" --object-format="$(git -C "$GITHUB_WORKSPACE" rev-parse --show-object-format)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Update lists $(date -u '+%Y-%m-%d %H:%M UTC')"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:$PUBLISH_BRANCH"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

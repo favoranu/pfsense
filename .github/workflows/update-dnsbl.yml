@@ -10,8 +10,10 @@ on:
   push:
     branches: [main]
     paths:
-      - "config/**"
-      - "custom/**"
+      - "config/sources.json"
+      - "config/protected.txt"
+      - "custom/allowlist.txt"
+      - "custom/blocklist.txt"
       - "licenses/**"
       - "scripts/build_dnsbl.py"
       - ".github/workflows/update-dnsbl.yml"
