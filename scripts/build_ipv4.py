@@ -371,6 +371,21 @@ def build(out: Path, previous: Path | None, cfg: dict, repo: str, branch: str) -
     write_changelog(out, previous, stamp, changes, changed)
     write_notice(out, cfg)
     write_docs(cfg, repo, branch, out)
+    common.write_branch_readme(
+        out, f"{PROJECT}: IP blocklists for pfBlockerNG",
+        [f"Free, open IPv4 blocklists built by {PROJECT} from openly licensed threat sources, with "
+         "consensus scoring, tiers and categories. Reserved ranges, public DNS resolvers, the DNS root "
+         "servers, Cloudflare, Fastly and GitHub are never blocked. Pick one tier (Lite, Standard or "
+         "Strict) and add category lists on top if you want them."],
+        ["1. **Firewall > pfBlockerNG > IP**: Inbound interface = WAN, Outbound interface = your LAN(s).",
+         "2. **IP > IPv4 > Add**: alias `FavoranuShield_Both`, Action `Deny Both`. Add your tier "
+         "(and `ShieldIP_Custom` if you use it).",
+         "3. Optional: alias `FavoranuShield_In`, Action `Deny Inbound`, for scanners, Tor and proxies.",
+         "4. For each row: Format `Auto`, State `ON`, Source = the URL, Header/Label = the label. "
+         "Update every 4 or 8 hours, save, then **Update > Force Reload: IP**."],
+        stats, repo, branch, "PFBLOCKERNG_SOURCES_IPV4.md", stamp)
+    if previous and not (previous / "README.md").exists():
+        changed = True  # publish the branch README even if no list changed
     return changed
 
 

@@ -417,6 +417,20 @@ def build(out: Path, previous: Path | None, cfg: dict, repo: str, branch: str) -
     write_changelog(out, previous, stamp, changes, changed)
     write_notice(out, cfg)
     write_docs(cfg, repo, branch, out)
+    write_branch_readme(
+        out, f"{PROJECT}: DNSBL lists for pfBlockerNG",
+        [f"Free, open DNS blocklists built by {PROJECT} from openly licensed sources, with consensus "
+         "scoring, tiers and categories. Pick one tier (Lite, Standard or Strict) and add category lists "
+         "on top if you want them."],
+        ["1. **Firewall > pfBlockerNG > DNSBL**: enable DNSBL, mode **Python**, and turn on "
+         "**Wildcard Blocking (TLD)**.",
+         "2. **DNSBL Groups > Add**, Action `Unbound`.",
+         "3. Add source rows from the table above: Format `Auto`, State `ON`, Source = the URL, "
+         "Header/Label = the label.",
+         "4. Update every 4 or 8 hours, save, then **Update > Force Reload: DNSBL**."],
+        stats, repo, branch, "PFBLOCKERNG_SOURCES.md", stamp)
+    if previous and not (previous / "README.md").exists():
+        changed = True  # publish the branch README even if no list changed
     return changed
 
 
@@ -458,6 +472,25 @@ def write_changelog(out: Path, previous: Path | None, stamp: str, changes: dict,
                  if v["added"] or v["removed"]]
         lines.append(f"- **{h['date']}**: " + (", ".join(parts) if parts else "no changes"))
     (out / "CHANGELOG.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def write_branch_readme(out: Path, title: str, intro: list[str], setup: list[str], stats: dict,
+                        repo: str, branch: str, sources_doc: str, stamp: str) -> None:
+    """README.md for the published branch, so the branch explains itself on GitHub."""
+    lines = [f"# {title}", "", *intro, "",
+             f"Updated {stamp}. Rebuilt automatically every 6 hours; do not edit this branch by hand.", "",
+             f"**Copy-paste source definitions: [{sources_doc}]({sources_doc})**", "",
+             "## Lists", "", "| Header/Label | Entries | Source URL |", "|---|---:|---|"]
+    for l in stats["lists"]:
+        lines.append(f"| `{l['header']}` | {l['entries']:,} | `{raw_url(repo, branch, l['id'] + '.txt')}` |")
+    lines += ["", "## Set it up in pfBlockerNG", "", *setup, "",
+              "## More", "",
+              "- [STATS.md](STATS.md): list sizes, per-source health and safety filter counts",
+              "- [CHANGELOG.md](CHANGELOG.md): what was added and removed on each update",
+              "- [NOTICE.md](NOTICE.md): sources, their licenses and attribution",
+              f"- How it's built, allowlists and the full documentation: https://github.com/{repo}#readme", "",
+              f"The lists are licensed under {LIST_LICENSE}.", ""]
+    (out / "README.md").write_text("\n".join(lines), encoding="utf-8")
 
 
 def write_notice(out: Path, cfg: dict) -> None:
