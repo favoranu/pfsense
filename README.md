@@ -146,6 +146,16 @@ Category lists, to add on top of a tier or use on their own:
 | `ShieldIP_Scanners` | Inbound | Mass internet scanners (in Strict, not in Lite or Standard) |
 | `ShieldIP_Tor` | Inbound | Tor exit relays (in no tier) |
 | `ShieldIP_Proxies` | Inbound | Open proxies and VPN exits seen connecting to honeypots (in no tier) |
+| `ShieldIP_DoH` | Outbound | Encrypted DNS (DoH and DoT) servers and public DNS resolvers, so devices can't get around your DNS filter (in no tier) |
+
+`ShieldIP_DoH` is the IP-level partner of the `Shield_Bypass` DNSBL list. It
+combines ShadowWhisperer's public resolver list, the well-known resolvers in
+[`config/ipv4_dns_resolvers.txt`](config/ipv4_dns_resolvers.txt) and the
+current addresses of every DoH hostname in UT1's DoH list, looked up fresh on
+each build. Cloudflare's shared ranges stay out of it, so Cloudflare Zero
+Trust and WARP keep working. Use it with Action `Alias Deny` and your own
+rule on the networks that must use your DNS, and put any rule that allows
+your upstream resolver above it.
 
 ### What keeps it safe
 
@@ -160,8 +170,11 @@ Category lists, to add on top of a tier or use on their own:
   ranges of Cloudflare and Fastly, and GitHub, so pfBlockerNG can always
   download these lists. The Cloudflare, Fastly, GitHub and resolver ranges are
   refreshed from their official lists every run, on top of the static
-  [`config/ipv4_protected.txt`](config/ipv4_protected.txt). A listed network
-  that overlaps a protected one is trimmed around it, not published whole.
+  [`config/ipv4_protected.txt`](config/ipv4_protected.txt) and
+  [`config/ipv4_dns_resolvers.txt`](config/ipv4_dns_resolvers.txt). A listed
+  network that overlaps a protected one is trimmed around it, not published
+  whole. The one exception is `ShieldIP_DoH`, which exists to block DNS
+  resolvers, so they stay in that list only.
 - **No huge blocks.** A source may only contribute networks of /24 or
   smaller. A wider line (a whole hosting provider, for example) is dropped
   and counted in the stats, so one bad upstream line can't cut you off from

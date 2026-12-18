@@ -11,7 +11,9 @@
     "tor":         {"header": "ShieldIP_Tor",       "direction": "inbound",
                     "description": "Tor exit relays (traffic from the Tor network to your services)"},
     "proxies":     {"header": "ShieldIP_Proxies",   "direction": "inbound",
-                    "description": "Open proxies and VPN exits seen connecting to honeypots"}
+                    "description": "Open proxies and VPN exits seen connecting to honeypots"},
+    "doh":         {"header": "ShieldIP_DoH",       "direction": "outbound", "resolvers": true,
+                    "description": "Encrypted DNS (DoH and DoT) servers and public DNS resolvers, so devices can't get around your DNS filter"}
   },
   "tiers": {
     "lite":     {"header": "ShieldIP_Lite",     "description": "Attackers confirmed by several sources, plus high-confidence C2 servers. Fewest false positives.",
@@ -65,14 +67,22 @@
 
     {"id": "shadowwhisperer_tunnels", "category": "proxies", "weight": 1, "license": "Unlicense",
      "homepage": "https://github.com/ShadowWhisperer/IPs",
-     "urls": ["https://raw.githubusercontent.com/ShadowWhisperer/IPs/master/Lists/Tunnels"]}
+     "urls": ["https://raw.githubusercontent.com/ShadowWhisperer/IPs/master/Lists/Tunnels"]},
+
+    {"id": "shadowwhisperer_dns", "category": "doh", "weight": 2, "license": "Unlicense",
+     "homepage": "https://github.com/ShadowWhisperer/IPs", "note": "public DNS, DoH and DoT resolver addresses",
+     "urls": ["https://raw.githubusercontent.com/ShadowWhisperer/IPs/master/Lists/DNS"]},
+    {"id": "ut1_doh_resolved", "category": "doh", "weight": 1, "format": "resolve", "license": "CC-BY-SA-4.0",
+     "homepage": "https://github.com/olbat/ut1-blacklists",
+     "note": "UT1's DoH server hostnames (the same list behind Shield_Bypass), looked up each run for their current IPv4 addresses",
+     "urls": ["https://raw.githubusercontent.com/olbat/ut1-blacklists/master/blacklists/doh/domains"]}
   ],
   "protected_sources": [
     {"id": "github", "format": "github_meta", "keys": ["web", "api", "git", "packages", "pages", "importer"],
      "url": "https://api.github.com/meta", "note": "GitHub itself, so the lists can always be downloaded"},
     {"id": "cloudflare", "format": "plain", "url": "https://www.cloudflare.com/ips-v4", "note": "shared CDN and proxy addresses"},
     {"id": "fastly", "format": "fastly_json", "url": "https://api.fastly.com/public-ip-list", "note": "shared CDN addresses"},
-    {"id": "public_dns", "format": "plain", "url": "https://raw.githubusercontent.com/ShadowWhisperer/IPs/master/Lists/DNS",
+    {"id": "public_dns", "format": "plain", "resolvers": true, "url": "https://raw.githubusercontent.com/ShadowWhisperer/IPs/master/Lists/DNS",
      "note": "common public DNS resolvers"}
   ]
 }

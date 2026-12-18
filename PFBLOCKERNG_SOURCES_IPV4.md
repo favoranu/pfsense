@@ -23,6 +23,7 @@ Pick **one** tier: it holds inbound attackers and outbound C2 servers, so `Deny 
 | `ShieldIP_Scanners` | `https://raw.githubusercontent.com/favoranu/pfsense/ipv4/scanners.txt` | Inbound (WAN): Deny Inbound | Mass internet scanners (research, commercial and unknown) |
 | `ShieldIP_Tor` | `https://raw.githubusercontent.com/favoranu/pfsense/ipv4/tor.txt` | Inbound (WAN): Deny Inbound | Tor exit relays (traffic from the Tor network to your services) |
 | `ShieldIP_Proxies` | `https://raw.githubusercontent.com/favoranu/pfsense/ipv4/proxies.txt` | Inbound (WAN): Deny Inbound | Open proxies and VPN exits seen connecting to honeypots |
+| `ShieldIP_DoH` | `https://raw.githubusercontent.com/favoranu/pfsense/ipv4/doh.txt` | Outbound (LAN): Deny Outbound | Encrypted DNS (DoH and DoT) servers and public DNS resolvers, so devices can't get around your DNS filter |
 
 ## Your own list
 

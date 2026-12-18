@@ -10,6 +10,8 @@ Pipeline (the IPv4 counterpart of build_dnsbl.py, see README.md):
      address or CIDR network per line, with comments, counts or ports after it)
      into normalized networks. Networks broader than a source's max_prefix
      (default /24) are dropped, so one bad line can't block a whole provider.
+     A source with "format": "resolve" is a list of hostnames (encrypted DNS
+     servers): each one is looked up and its current IPv4 addresses are used.
   2. Sanity-check each source. A failed download, or one that shrank by more
      than half since the last run, falls back to the cached copy from the last
      good run.
@@ -17,9 +19,12 @@ Pipeline (the IPv4 counterpart of build_dnsbl.py, see README.md):
      that list it. Tiers (lite / standard / strict) take each category at a
      minimum score.
   4. Cut out reserved ranges (private, loopback, CGNAT, multicast ...),
-     protected networks (config/ipv4_protected.txt plus the live Cloudflare,
-     Fastly, GitHub and public DNS resolver ranges) and the allowlist
+     protected networks (config/ipv4_protected.txt and
+     config/ipv4_dns_resolvers.txt plus the live Cloudflare, Fastly, GitHub
+     and public DNS resolver ranges) and the allowlist
      (custom/ipv4_allowlist.txt), and add custom/ipv4_blocklist.txt.
+     A category marked "resolvers" (ShieldIP_DoH) is the one exception: its
+     job is to block DNS resolvers, so they are not cut out of it.
   5. Merge overlapping and adjacent entries into the fewest CIDR networks.
   6. Refuse to publish a list that shrank by more than 30% since the last run,
      then write the lists, stats, a changelog, attribution and the
@@ -37,8 +42,11 @@ import datetime as dt
 import ipaddress
 import json
 import os
+import re
 import shutil
+import socket
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -48,6 +56,7 @@ from build_dnsbl import fetch, log, raw_url, read_gz_set, read_list, read_publis
 ROOT = common.ROOT
 CONFIG = ROOT / "config" / "ipv4_sources.json"
 PROTECTED = ROOT / "config" / "ipv4_protected.txt"
+RESOLVERS = ROOT / "config" / "ipv4_dns_resolvers.txt"
 ALLOWLIST = ROOT / "custom" / "ipv4_allowlist.txt"
 BLOCKLIST = ROOT / "custom" / "ipv4_blocklist.txt"
 SOURCES_DOC = ROOT / "PFBLOCKERNG_SOURCES_IPV4.md"
@@ -55,6 +64,8 @@ SOURCES_DOC = ROOT / "PFBLOCKERNG_SOURCES_IPV4.md"
 PROJECT = "Favoranu Shield IPv4"
 LIST_LICENSE = common.LIST_LICENSE
 DEFAULT_MAX_PREFIX = 24  # nothing broader than a /24 from a source
+RESOLVE_WORKERS = 64     # parallel lookups for "resolve" sources
+HOSTNAME_RE = re.compile(r"^(?=.{4,253}$)([a-z0-9_]([a-z0-9_-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$")
 
 SOURCE_MIN_RATIO = common.SOURCE_MIN_RATIO
 OUTPUT_MIN_RATIO = common.OUTPUT_MIN_RATIO
@@ -110,6 +121,42 @@ def parse(text: str, max_prefix: int = DEFAULT_MAX_PREFIX) -> tuple[set[str], in
         elif normalize(token) is not None:
             too_broad += 1
     return out, too_broad
+
+
+def split_hosts(text: str) -> tuple[set[str], set[str]]:
+    """Split a hostname list into (IPv4 entries written as addresses, hostnames to look up)."""
+    entries: set[str] = set()
+    names: set[str] = set()
+    for line in text.splitlines():
+        line = line.split("#", 1)[0].strip()
+        if not line:
+            continue
+        token = line.split()[-1].lower().strip(".")
+        if token.startswith("*."):
+            token = token[2:]
+        entry = normalize(token, 32) if token[:1].isdigit() else None
+        if entry:
+            entries.add(entry)
+        elif HOSTNAME_RE.match(token):
+            names.add(token)
+    return entries, names
+
+
+def lookup_ipv4(name: str) -> set[str]:
+    try:
+        infos = socket.getaddrinfo(name, None, socket.AF_INET, socket.SOCK_STREAM)
+    except (OSError, UnicodeError):
+        return set()
+    return {info[4][0] for info in infos}
+
+
+def resolve(text: str, lookup=lookup_ipv4) -> set[str]:
+    """IPv4 addresses for a hostname list: listed addresses plus each name's current A records."""
+    entries, names = split_hosts(text)
+    with ThreadPoolExecutor(max_workers=RESOLVE_WORKERS) as pool:
+        for addrs in pool.map(lookup, sorted(names)):
+            entries |= {e for e in (normalize(a, 32) for a in addrs) if e}
+    return entries
 
 
 def parse_protected(text: str, fmt: str, keys: list[str] | None = None) -> set[str]:
@@ -201,6 +248,9 @@ def load_sources(cfg: dict, previous: Path | None, cache_out: Path,
         try:
             entries: set[str] = set()
             for url in src["urls"]:
+                if src.get("format") == "resolve":
+                    entries |= resolve(fetch(url, ua))
+                    continue
                 got, broad = parse(fetch(url, ua), src.get("max_prefix", DEFAULT_MAX_PREFIX))
                 entries |= got
                 too_broad += broad
@@ -225,10 +275,21 @@ def load_sources(cfg: dict, previous: Path | None, cache_out: Path,
     return data, status
 
 
-def load_protected(cfg: dict, previous: Path | None, cache_out: Path) -> tuple[set[str], dict[str, dict]]:
-    """Static protected networks plus the live ranges of CDNs, DNS resolvers and GitHub."""
-    entries = {e for e in (normalize(x) for x in read_list(PROTECTED)) if e}
-    status = {"static": {"state": "ok", "entries": len(entries)}}
+def read_entries(path: Path) -> set[str]:
+    return {e for e in (normalize(x) for x in read_list(path)) if e}
+
+
+def load_protected(cfg: dict, previous: Path | None,
+                   cache_out: Path) -> tuple[set[str], set[str], dict[str, dict]]:
+    """Static protected networks plus the live ranges of CDNs, DNS resolvers and GitHub.
+
+    Returns (shared, resolvers, status): resolvers holds the public DNS resolver
+    ranges, kept apart because the ShieldIP_DoH list is allowed to block them.
+    """
+    entries = read_entries(PROTECTED)
+    resolvers = read_entries(RESOLVERS)
+    status = {"static": {"state": "ok", "entries": len(entries)},
+              "static_resolvers": {"state": "ok", "entries": len(resolvers)}}
     for p in cfg.get("protected_sources", []):
         pid = f"protected_{p['id']}"
         try:
@@ -243,10 +304,10 @@ def load_protected(cfg: dict, previous: Path | None, cache_out: Path) -> tuple[s
                  + ("using the copy from the last good run" if got else "only the static list protects it this run"))
         if got:
             write_gz_set(cache_out / f"{pid}.txt.gz", got)
-        entries |= got
+        (resolvers if p.get("resolvers") else entries).update(got)
         status[p["id"]] = {"state": state, "entries": len(got)}
         log(f"{state:6} {pid}: {len(got)}")
-    return entries, status
+    return entries, resolvers, status
 
 
 # --------------------------------------------------------------------------- build
@@ -259,7 +320,7 @@ def build(out: Path, previous: Path | None, cfg: dict, repo: str, branch: str) -
         prev_stats = json.loads((previous / "stats.json").read_text(encoding="utf-8"))
 
     data, src_status = load_sources(cfg, previous, out / "cache", prev_stats)
-    protected_entries, prot_status = load_protected(cfg, previous, out / "cache")
+    shared_entries, resolver_entries, prot_status = load_protected(cfg, previous, out / "cache")
 
     scores: dict[str, collections.Counter] = {c: collections.Counter() for c in cfg["categories"]}
     seen: dict[str, collections.Counter] = {c: collections.Counter() for c in cfg["categories"]}
@@ -276,14 +337,15 @@ def build(out: Path, previous: Path | None, cfg: dict, repo: str, branch: str) -
         )
 
     reserved = merge(to_interval(r) for r in RESERVED)
-    protected = merge(to_interval(p) for p in protected_entries)
+    shared = merge(to_interval(p) for p in shared_entries)
+    protected = merge(to_interval(p) for p in shared_entries | resolver_entries)
     allow = merge(to_interval(a) for a in (normalize(x) for x in read_list(ALLOWLIST)) if a)
     custom = {e for e in (normalize(x) for x in read_list(BLOCKLIST)) if e}
     checks = [("reserved", IntervalSet(reserved)), ("protected", IntervalSet(protected)),
               ("allowlist", IntervalSet(allow))]
     removed = collections.Counter()
 
-    def finish(entries: set[str], track: bool = False) -> list[Interval]:
+    def finish(entries: set[str], track: bool = False, resolvers: bool = False) -> list[Interval]:
         ivs = [to_interval(e) for e in entries]
         if track:
             for s, e in ivs:
@@ -292,7 +354,7 @@ def build(out: Path, previous: Path | None, cfg: dict, repo: str, branch: str) -
                         removed[why] += 1
                         break
         result = merge(ivs)
-        for cut in (reserved, protected, allow):
+        for cut in (reserved, shared if resolvers else protected, allow):
             if cut:
                 result = subtract(result, cut)
         return result
@@ -302,9 +364,11 @@ def build(out: Path, previous: Path | None, cfg: dict, repo: str, branch: str) -
         ent = {d for cat, need in t["rules"].items() for d, s in scores[cat].items() if s >= need}
         outputs[tier] = {"header": t["header"], "description": t["description"], "kind": "tier",
                          "intervals": finish(ent | custom, track=(tier == "strict"))}
+    static_resolvers = read_entries(RESOLVERS)
     for cat, c in cfg["categories"].items():
+        ent = set(scores[cat]) | (static_resolvers if c.get("resolvers") else set())
         outputs[cat] = {"header": c["header"], "description": c["description"], "kind": "category",
-                        "intervals": finish(set(scores[cat]))}
+                        "intervals": finish(ent, resolvers=bool(c.get("resolvers")))}
     outputs["custom"] = {"header": "ShieldIP_Custom", "kind": "custom",
                          "description": "Your own entries from custom/ipv4_blocklist.txt",
                          "intervals": finish(custom)}
@@ -374,8 +438,9 @@ def build(out: Path, previous: Path | None, cfg: dict, repo: str, branch: str) -
     common.write_branch_readme(
         out, f"{PROJECT}: IP blocklists for pfBlockerNG",
         [f"Free, open IPv4 blocklists built by {PROJECT} from openly licensed threat sources, with "
-         "consensus scoring, tiers and categories. Reserved ranges, public DNS resolvers, the DNS root "
-         "servers, Cloudflare, Fastly and GitHub are never blocked. Pick one tier (Lite, Standard or "
+         "consensus scoring, tiers and categories. Reserved ranges, the DNS root servers, Cloudflare, "
+         "Fastly and GitHub are never blocked, and public DNS resolvers are only in ShieldIP_DoH, the "
+         "list made to block them. Pick one tier (Lite, Standard or "
          "Strict) and add category lists on top if you want them."],
         ["1. **Firewall > pfBlockerNG > IP**: Inbound interface = WAN, Outbound interface = your LAN(s).",
          "2. **IP > IPv4 > Add**: alias `FavoranuShield_Both`, Action `Deny Both`. Add your tier "
@@ -449,8 +514,9 @@ def write_notice(out: Path, cfg: dict) -> None:
     ]
     for s in cfg["sources"]:
         lines.append(f"| {s['id']} | {s['category']} | {s['license']} | {s['homepage']} |")
-    lines += ["", "The Cloudflare, Fastly, GitHub and public DNS resolver ranges are used only to keep those "
-              "addresses out of the lists and are not redistributed.", "",
+    lines += ["", "The Cloudflare, Fastly and GitHub ranges are used only to keep those addresses out of the "
+              "lists and are not redistributed. The public DNS resolver ranges are kept out of every list "
+              "except ShieldIP_DoH.", "",
               "MIT- and BSD-licensed sources require their copyright and permission notice to accompany copies; "
               "those notices are in `licenses/`.", "",
               "This branch is rebuilt automatically by GitHub Actions. Do not edit it by hand.", ""]
@@ -513,9 +579,14 @@ def check_config(cfg: dict) -> None:
             sys.exit(f"source {s['id']}: unknown category {s['category']!r}")
         if not 8 <= s.get("max_prefix", DEFAULT_MAX_PREFIX) <= 32:
             sys.exit(f"source {s['id']}: max_prefix must be 8 to 32")
+        if s.get("format", "plain") not in {"plain", "resolve"}:
+            sys.exit(f"source {s['id']}: unknown format {s['format']!r}")
     for c in cfg["categories"].values():
         if c.get("direction", "both") not in DIRECTION_TEXT:
             sys.exit(f"category {c['header']}: unknown direction {c.get('direction')!r}")
+    for tid, t in cfg["tiers"].items():
+        if any(cfg["categories"][cat].get("resolvers") for cat in t["rules"] if cat in cfg["categories"]):
+            sys.exit(f"tier {tid}: a resolvers category can't be part of a tier")
     for p in cfg.get("protected_sources", []):
         if p["format"] not in {"plain", "github_meta", "fastly_json"}:
             sys.exit(f"protected source {p['id']}: unknown format {p['format']!r}")

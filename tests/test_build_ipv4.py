@@ -65,8 +65,46 @@ class Config(unittest.TestCase):
 
     def test_protected_file_parses(self):
         entries = [e for e in (b.normalize(x) for x in b.read_list(b.PROTECTED)) if e]
-        self.assertIn("1.1.1.0/24", entries)
+        self.assertIn("172.64.0.0/13", entries)
+        self.assertNotIn("1.1.1.0/24", entries)
         self.assertEqual(len(entries), len(b.read_list(b.PROTECTED)))
+
+    def test_resolvers_file_parses(self):
+        entries = [e for e in (b.normalize(x) for x in b.read_list(b.RESOLVERS)) if e]
+        self.assertIn("1.1.1.0/24", entries)
+        self.assertIn("8.8.8.0/24", entries)
+        self.assertEqual(len(entries), len(b.read_list(b.RESOLVERS)))
+
+    def test_resolvers_category_not_in_tiers(self):
+        cfg = json.loads(b.CONFIG.read_text())
+        doh = [c for c, v in cfg["categories"].items() if v.get("resolvers")]
+        self.assertEqual(doh, ["doh"])
+        bad = json.loads(b.CONFIG.read_text())
+        bad["tiers"]["lite"]["rules"]["doh"] = 1
+        with self.assertRaises(SystemExit):
+            b.check_config(bad)
+
+    def test_unknown_source_format(self):
+        bad = json.loads(b.CONFIG.read_text())
+        bad["sources"][0]["format"] = "csv"
+        with self.assertRaises(SystemExit):
+            b.check_config(bad)
+
+
+class Resolve(unittest.TestCase):
+    def test_split_hosts(self):
+        text = ("# DoH servers\ndns.example.com\n*.doh.example.net\n1.1.1.1\n10.0.0.0/8\n"
+                "0.0.0.0 tracker.example.org\nnot a host!\nlocalhost\nDNS.Example.com.\n")
+        entries, names = b.split_hosts(text)
+        self.assertEqual(entries, {"1.1.1.1"})
+        self.assertEqual(names, {"dns.example.com", "doh.example.net", "tracker.example.org"})
+
+    def test_resolve_uses_lookup(self):
+        fake = {"dns.example.com": {"203.0.113.5", "203.0.113.6"}, "gone.example.com": set(),
+                "bad.example.com": {"not-an-ip"}}
+        got = b.resolve("dns.example.com\ngone.example.com\nbad.example.com\n9.9.9.9\n",
+                        lookup=lambda n: fake.get(n, set()))
+        self.assertEqual(got, {"203.0.113.5", "203.0.113.6", "9.9.9.9"})
 
 
 if __name__ == "__main__":

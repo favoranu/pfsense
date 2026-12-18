@@ -12,6 +12,7 @@ on:
     paths:
       - "config/ipv4_sources.json"
       - "config/ipv4_protected.txt"
+      - "config/ipv4_dns_resolvers.txt"
       - "custom/ipv4_allowlist.txt"
       - "custom/ipv4_blocklist.txt"
       - "licenses/**"
