@@ -1,0 +1,279 @@
+{
+  "project": "Favoranu Shield IPv4",
+  "updated": "2026-12-19T12:50:27+00:00",
+  "lists": [
+    {
+      "id": "lite",
+      "header": "ShieldIP_Lite",
+      "kind": "tier",
+      "entries": 52086,
+      "addresses": 57883,
+      "added": 124,
+      "removed": 291
+    },
+    {
+      "id": "standard",
+      "header": "ShieldIP_Standard",
+      "kind": "tier",
+      "entries": 84891,
+      "addresses": 100166,
+      "added": 529,
+      "removed": 1132
+    },
+    {
+      "id": "strict",
+      "header": "ShieldIP_Strict",
+      "kind": "tier",
+      "entries": 240689,
+      "addresses": 559741,
+      "added": 3054,
+      "removed": 5584
+    },
+    {
+      "id": "attackers",
+      "header": "ShieldIP_Attackers",
+      "kind": "category",
+      "entries": 109499,
+      "addresses": 180151,
+      "added": 3125,
+      "removed": 6134
+    },
+    {
+      "id": "c2",
+      "header": "ShieldIP_C2",
+      "kind": "category",
+      "entries": 114845,
+      "addresses": 124595,
+      "added": 399,
+      "removed": 103
+    },
+    {
+      "id": "scanners",
+      "header": "ShieldIP_Scanners",
+      "kind": "category",
+      "entries": 49030,
+      "addresses": 311720,
+      "added": 41,
+      "removed": 3
+    },
+    {
+      "id": "tor",
+      "header": "ShieldIP_Tor",
+      "kind": "category",
+      "entries": 744,
+      "addresses": 1351,
+      "added": 1,
+      "removed": 0
+    },
+    {
+      "id": "proxies",
+      "header": "ShieldIP_Proxies",
+      "kind": "category",
+      "entries": 1192,
+      "addresses": 13137,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "id": "doh",
+      "header": "ShieldIP_DoH",
+      "kind": "category",
+      "entries": 1340,
+      "addresses": 7243,
+      "added": 53,
+      "removed": 60
+    },
+    {
+      "id": "custom",
+      "header": "ShieldIP_Custom",
+      "kind": "custom",
+      "entries": 0,
+      "addresses": 0,
+      "added": 0,
+      "removed": 0
+    }
+  ],
+  "sources": [
+    {
+      "id": "shadowwhisperer_threats",
+      "category": "attackers",
+      "weight": 2,
+      "license": "Unlicense",
+      "state": "ok",
+      "too_broad": 0,
+      "entries": 19114,
+      "unique": 13452
+    },
+    {
+      "id": "ipsum_2plus",
+      "category": "attackers",
+      "weight": 1,
+      "license": "Unlicense",
+      "state": "ok",
+      "too_broad": 0,
+      "entries": 44202,
+      "unique": 3936
+    },
+    {
+      "id": "ipsum_4plus",
+      "category": "attackers",
+      "weight": 1,
+      "license": "Unlicense",
+      "state": "ok",
+      "too_broad": 0,
+      "entries": 10213,
+      "unique": 0
+    },
+    {
+      "id": "romainmarcoux_inbound",
+      "category": "attackers",
+      "weight": 1,
+      "license": "MIT",
+      "state": "ok",
+      "too_broad": 0,
+      "entries": 131072,
+      "unique": 88464
+    },
+    {
+      "id": "cps_collected",
+      "category": "attackers",
+      "weight": 1,
+      "license": "MIT",
+      "state": "ok",
+      "too_broad": 0,
+      "entries": 32802,
+      "unique": 31581
+    },
+    {
+      "id": "threatfox",
+      "category": "c2",
+      "weight": 2,
+      "license": "CC0-1.0 (data, abuse.ch) / BSD-3-Clause (mirror)",
+      "state": "ok",
+      "too_broad": 0,
+      "entries": 43987,
+      "unique": 44
+    },
+    {
+      "id": "cps_cobaltstrike",
+      "category": "c2",
+      "weight": 2,
+      "license": "MIT",
+      "state": "ok",
+      "too_broad": 0,
+      "entries": 93,
+      "unique": 0
+    },
+    {
+      "id": "romainmarcoux_outbound",
+      "category": "c2",
+      "weight": 1,
+      "license": "MIT",
+      "state": "ok",
+      "too_broad": 0,
+      "entries": 124557,
+      "unique": 80614
+    },
+    {
+      "id": "maltrail_scanners",
+      "category": "scanners",
+      "weight": 2,
+      "license": "MIT",
+      "state": "ok",
+      "too_broad": 269,
+      "entries": 17676,
+      "unique": 10920
+    },
+    {
+      "id": "shadowwhisperer_scanners",
+      "category": "scanners",
+      "weight": 2,
+      "license": "Unlicense",
+      "state": "ok",
+      "too_broad": 0,
+      "entries": 70710,
+      "unique": 63954
+    },
+    {
+      "id": "shadowwhisperer_probes",
+      "category": "scanners",
+      "weight": 1,
+      "license": "Unlicense",
+      "state": "ok",
+      "too_broad": 0,
+      "entries": 36174,
+      "unique": 36174
+    },
+    {
+      "id": "tor_exits",
+      "category": "tor",
+      "weight": 2,
+      "license": "CC0-1.0 (Tor Project metrics data)",
+      "state": "ok",
+      "too_broad": 0,
+      "entries": 1351,
+      "unique": 1351
+    },
+    {
+      "id": "shadowwhisperer_tunnels",
+      "category": "proxies",
+      "weight": 1,
+      "license": "Unlicense",
+      "state": "ok",
+      "too_broad": 0,
+      "entries": 13141,
+      "unique": 13141
+    },
+    {
+      "id": "shadowwhisperer_dns",
+      "category": "doh",
+      "weight": 2,
+      "license": "Unlicense",
+      "state": "ok",
+      "too_broad": 0,
+      "entries": 183,
+      "unique": 140
+    },
+    {
+      "id": "ut1_doh_resolved",
+      "category": "doh",
+      "weight": 1,
+      "license": "CC-BY-SA-4.0",
+      "state": "ok",
+      "too_broad": 0,
+      "entries": 1549,
+      "unique": 1506
+    }
+  ],
+  "protected_sources": {
+    "static": {
+      "state": "ok",
+      "entries": 34
+    },
+    "static_resolvers": {
+      "state": "ok",
+      "entries": 20
+    },
+    "github": {
+      "state": "ok",
+      "entries": 194
+    },
+    "cloudflare": {
+      "state": "ok",
+      "entries": 15
+    },
+    "fastly": {
+      "state": "ok",
+      "entries": 21
+    },
+    "public_dns": {
+      "state": "ok",
+      "entries": 183
+    }
+  },
+  "removed_by_safety_filters": {
+    "protected": 358,
+    "reserved": 260
+  },
+  "warnings": []
+}
