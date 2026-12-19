@@ -1,0 +1,937 @@
+[
+ {
+  "date": "2026-12-19 12:34 UTC",
+  "changes": {
+   "lite": {
+    "added": 1,
+    "removed": 0
+   },
+   "standard": {
+    "added": 58,
+    "removed": 0
+   },
+   "strict": {
+    "added": 57,
+    "removed": 0
+   },
+   "ads": {
+    "added": 57,
+    "removed": 0
+   },
+   "tracking": {
+    "added": 0,
+    "removed": 0
+   },
+   "telemetry": {
+    "added": 0,
+    "removed": 0
+   },
+   "malware": {
+    "added": 0,
+    "removed": 0
+   },
+   "phishing": {
+    "added": 0,
+    "removed": 0
+   },
+   "scam": {
+    "added": 0,
+    "removed": 0
+   },
+   "cryptojacking": {
+    "added": 0,
+    "removed": 0
+   },
+   "stalkerware": {
+    "added": 0,
+    "removed": 0
+   },
+   "bypass": {
+    "added": 0,
+    "removed": 0
+   },
+   "dyndns": {
+    "added": 0,
+    "removed": 0
+   },
+   "shorteners": {
+    "added": 0,
+    "removed": 0
+   },
+   "gambling": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_1": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_2": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_3": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_4": {
+    "added": 0,
+    "removed": 0
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-19 05:30 UTC",
+  "changes": {
+   "lite": {
+    "added": 2,
+    "removed": 4
+   },
+   "standard": {
+    "added": 89,
+    "removed": 4
+   },
+   "strict": {
+    "added": 86,
+    "removed": 2
+   },
+   "ads": {
+    "added": 84,
+    "removed": 0
+   },
+   "tracking": {
+    "added": 2,
+    "removed": 0
+   },
+   "telemetry": {
+    "added": 0,
+    "removed": 0
+   },
+   "malware": {
+    "added": 0,
+    "removed": 0
+   },
+   "phishing": {
+    "added": 0,
+    "removed": 0
+   },
+   "scam": {
+    "added": 4,
+    "removed": 5
+   },
+   "cryptojacking": {
+    "added": 0,
+    "removed": 0
+   },
+   "stalkerware": {
+    "added": 0,
+    "removed": 0
+   },
+   "bypass": {
+    "added": 0,
+    "removed": 0
+   },
+   "dyndns": {
+    "added": 0,
+    "removed": 0
+   },
+   "shorteners": {
+    "added": 0,
+    "removed": 0
+   },
+   "gambling": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_1": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_2": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_3": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_4": {
+    "added": 0,
+    "removed": 0
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-18 22:14 UTC",
+  "changes": {
+   "lite": {
+    "added": 13,
+    "removed": 1
+   },
+   "standard": {
+    "added": 133,
+    "removed": 1
+   },
+   "strict": {
+    "added": 149,
+    "removed": 0
+   },
+   "ads": {
+    "added": 144,
+    "removed": 0
+   },
+   "tracking": {
+    "added": 7,
+    "removed": 0
+   },
+   "telemetry": {
+    "added": 0,
+    "removed": 0
+   },
+   "malware": {
+    "added": 0,
+    "removed": 0
+   },
+   "phishing": {
+    "added": 0,
+    "removed": 0
+   },
+   "scam": {
+    "added": 2,
+    "removed": 0
+   },
+   "cryptojacking": {
+    "added": 0,
+    "removed": 0
+   },
+   "stalkerware": {
+    "added": 0,
+    "removed": 0
+   },
+   "bypass": {
+    "added": 0,
+    "removed": 0
+   },
+   "dyndns": {
+    "added": 0,
+    "removed": 0
+   },
+   "shorteners": {
+    "added": 0,
+    "removed": 0
+   },
+   "gambling": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_1": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_2": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_3": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_4": {
+    "added": 0,
+    "removed": 0
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-18 13:04 UTC",
+  "changes": {
+   "lite": {
+    "added": 2,
+    "removed": 1
+   },
+   "standard": {
+    "added": 121,
+    "removed": 1
+   },
+   "strict": {
+    "added": 119,
+    "removed": 1
+   },
+   "ads": {
+    "added": 119,
+    "removed": 0
+   },
+   "tracking": {
+    "added": 0,
+    "removed": 0
+   },
+   "telemetry": {
+    "added": 0,
+    "removed": 0
+   },
+   "malware": {
+    "added": 0,
+    "removed": 0
+   },
+   "phishing": {
+    "added": 0,
+    "removed": 1
+   },
+   "scam": {
+    "added": 0,
+    "removed": 0
+   },
+   "cryptojacking": {
+    "added": 0,
+    "removed": 0
+   },
+   "stalkerware": {
+    "added": 0,
+    "removed": 0
+   },
+   "bypass": {
+    "added": 0,
+    "removed": 0
+   },
+   "dyndns": {
+    "added": 0,
+    "removed": 0
+   },
+   "shorteners": {
+    "added": 0,
+    "removed": 0
+   },
+   "gambling": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_1": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_2": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_3": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_4": {
+    "added": 0,
+    "removed": 0
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-18 05:40 UTC",
+  "changes": {
+   "lite": {
+    "added": 131,
+    "removed": 13
+   },
+   "standard": {
+    "added": 242,
+    "removed": 13
+   },
+   "strict": {
+    "added": 217,
+    "removed": 9
+   },
+   "ads": {
+    "added": 111,
+    "removed": 0
+   },
+   "tracking": {
+    "added": 0,
+    "removed": 0
+   },
+   "telemetry": {
+    "added": 0,
+    "removed": 0
+   },
+   "malware": {
+    "added": 0,
+    "removed": 0
+   },
+   "phishing": {
+    "added": 124,
+    "removed": 5
+   },
+   "scam": {
+    "added": 6,
+    "removed": 8
+   },
+   "cryptojacking": {
+    "added": 0,
+    "removed": 0
+   },
+   "stalkerware": {
+    "added": 0,
+    "removed": 0
+   },
+   "bypass": {
+    "added": 0,
+    "removed": 0
+   },
+   "dyndns": {
+    "added": 0,
+    "removed": 0
+   },
+   "shorteners": {
+    "added": 0,
+    "removed": 0
+   },
+   "gambling": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_1": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_2": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_3": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_4": {
+    "added": 0,
+    "removed": 0
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-17 22:17 UTC",
+  "changes": {
+   "lite": {
+    "added": 0,
+    "removed": 0
+   },
+   "standard": {
+    "added": 115,
+    "removed": 0
+   },
+   "strict": {
+    "added": 115,
+    "removed": 1
+   },
+   "ads": {
+    "added": 115,
+    "removed": 1
+   },
+   "tracking": {
+    "added": 0,
+    "removed": 0
+   },
+   "telemetry": {
+    "added": 0,
+    "removed": 0
+   },
+   "malware": {
+    "added": 0,
+    "removed": 0
+   },
+   "phishing": {
+    "added": 0,
+    "removed": 0
+   },
+   "scam": {
+    "added": 0,
+    "removed": 0
+   },
+   "cryptojacking": {
+    "added": 0,
+    "removed": 0
+   },
+   "stalkerware": {
+    "added": 0,
+    "removed": 0
+   },
+   "bypass": {
+    "added": 0,
+    "removed": 0
+   },
+   "dyndns": {
+    "added": 0,
+    "removed": 0
+   },
+   "shorteners": {
+    "added": 0,
+    "removed": 0
+   },
+   "gambling": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_1": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_2": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_3": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_4": {
+    "added": 0,
+    "removed": 0
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-17 15:01 UTC",
+  "changes": {
+   "lite": {
+    "added": 0,
+    "removed": 0
+   },
+   "standard": {
+    "added": 1,
+    "removed": 0
+   },
+   "strict": {
+    "added": 1,
+    "removed": 0
+   },
+   "ads": {
+    "added": 1,
+    "removed": 0
+   },
+   "tracking": {
+    "added": 0,
+    "removed": 0
+   },
+   "telemetry": {
+    "added": 0,
+    "removed": 0
+   },
+   "malware": {
+    "added": 0,
+    "removed": 0
+   },
+   "phishing": {
+    "added": 0,
+    "removed": 0
+   },
+   "scam": {
+    "added": 0,
+    "removed": 0
+   },
+   "cryptojacking": {
+    "added": 0,
+    "removed": 0
+   },
+   "stalkerware": {
+    "added": 0,
+    "removed": 0
+   },
+   "bypass": {
+    "added": 0,
+    "removed": 0
+   },
+   "dyndns": {
+    "added": 0,
+    "removed": 0
+   },
+   "shorteners": {
+    "added": 0,
+    "removed": 0
+   },
+   "gambling": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_1": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_2": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_3": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_4": {
+    "added": 0,
+    "removed": 0
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-17 14:51 UTC",
+  "changes": {
+   "lite": {
+    "added": 0,
+    "removed": 0
+   },
+   "standard": {
+    "added": 22,
+    "removed": 0
+   },
+   "strict": {
+    "added": 22,
+    "removed": 0
+   },
+   "ads": {
+    "added": 22,
+    "removed": 0
+   },
+   "tracking": {
+    "added": 0,
+    "removed": 0
+   },
+   "telemetry": {
+    "added": 0,
+    "removed": 0
+   },
+   "malware": {
+    "added": 0,
+    "removed": 0
+   },
+   "phishing": {
+    "added": 0,
+    "removed": 0
+   },
+   "scam": {
+    "added": 0,
+    "removed": 0
+   },
+   "cryptojacking": {
+    "added": 0,
+    "removed": 0
+   },
+   "stalkerware": {
+    "added": 0,
+    "removed": 0
+   },
+   "bypass": {
+    "added": 0,
+    "removed": 0
+   },
+   "dyndns": {
+    "added": 0,
+    "removed": 0
+   },
+   "shorteners": {
+    "added": 0,
+    "removed": 0
+   },
+   "gambling": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_1": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_2": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_3": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_4": {
+    "added": 0,
+    "removed": 0
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-17 13:31 UTC",
+  "changes": {
+   "lite": {
+    "added": 0,
+    "removed": 0
+   },
+   "standard": {
+    "added": 102,
+    "removed": 0
+   },
+   "strict": {
+    "added": 102,
+    "removed": 0
+   },
+   "ads": {
+    "added": 102,
+    "removed": 0
+   },
+   "tracking": {
+    "added": 0,
+    "removed": 0
+   },
+   "telemetry": {
+    "added": 0,
+    "removed": 0
+   },
+   "malware": {
+    "added": 0,
+    "removed": 0
+   },
+   "phishing": {
+    "added": 0,
+    "removed": 0
+   },
+   "scam": {
+    "added": 0,
+    "removed": 0
+   },
+   "cryptojacking": {
+    "added": 0,
+    "removed": 0
+   },
+   "stalkerware": {
+    "added": 0,
+    "removed": 0
+   },
+   "bypass": {
+    "added": 0,
+    "removed": 0
+   },
+   "dyndns": {
+    "added": 0,
+    "removed": 0
+   },
+   "shorteners": {
+    "added": 0,
+    "removed": 0
+   },
+   "gambling": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_1": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_2": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_3": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_4": {
+    "added": 0,
+    "removed": 0
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-17 06:11 UTC",
+  "changes": {
+   "lite": {
+    "added": 6,
+    "removed": 4
+   },
+   "standard": {
+    "added": 169,
+    "removed": 6
+   },
+   "strict": {
+    "added": 167,
+    "removed": 0
+   },
+   "ads": {
+    "added": 159,
+    "removed": 0
+   },
+   "tracking": {
+    "added": 5,
+    "removed": 0
+   },
+   "telemetry": {
+    "added": 0,
+    "removed": 0
+   },
+   "malware": {
+    "added": 0,
+    "removed": 0
+   },
+   "phishing": {
+    "added": 0,
+    "removed": 0
+   },
+   "scam": {
+    "added": 6,
+    "removed": 4
+   },
+   "cryptojacking": {
+    "added": 0,
+    "removed": 0
+   },
+   "stalkerware": {
+    "added": 0,
+    "removed": 0
+   },
+   "bypass": {
+    "added": 0,
+    "removed": 0
+   },
+   "dyndns": {
+    "added": 0,
+    "removed": 0
+   },
+   "shorteners": {
+    "added": 0,
+    "removed": 0
+   },
+   "gambling": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_1": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_2": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_3": {
+    "added": 0,
+    "removed": 0
+   },
+   "adult_4": {
+    "added": 0,
+    "removed": 0
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-16 19:29 UTC",
+  "changes": {
+   "lite": {
+    "added": 484768,
+    "removed": 0
+   },
+   "standard": {
+    "added": 654276,
+    "removed": 0
+   },
+   "strict": {
+    "added": 3406155,
+    "removed": 0
+   },
+   "ads": {
+    "added": 185392,
+    "removed": 0
+   },
+   "tracking": {
+    "added": 166373,
+    "removed": 0
+   },
+   "telemetry": {
+    "added": 861,
+    "removed": 0
+   },
+   "malware": {
+    "added": 2616665,
+    "removed": 0
+   },
+   "phishing": {
+    "added": 723246,
+    "removed": 0
+   },
+   "scam": {
+    "added": 157733,
+    "removed": 0
+   },
+   "cryptojacking": {
+    "added": 11954,
+    "removed": 0
+   },
+   "stalkerware": {
+    "added": 525,
+    "removed": 0
+   },
+   "bypass": {
+    "added": 9129,
+    "removed": 0
+   },
+   "dyndns": {
+    "added": 1679,
+    "removed": 0
+   },
+   "shorteners": {
+    "added": 4557,
+    "removed": 0
+   },
+   "gambling": {
+    "added": 302290,
+    "removed": 0
+   },
+   "adult_1": {
+    "added": 1234786,
+    "removed": 0
+   },
+   "adult_2": {
+    "added": 1233792,
+    "removed": 0
+   },
+   "adult_3": {
+    "added": 1234883,
+    "removed": 0
+   },
+   "adult_4": {
+    "added": 1236066,
+    "removed": 0
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ }
+]

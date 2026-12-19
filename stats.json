@@ -1,0 +1,487 @@
+{
+  "project": "Favoranu Shield",
+  "updated": "2026-12-19T12:34:38+00:00",
+  "lists": [
+    {
+      "id": "lite",
+      "header": "Shield_Lite",
+      "kind": "tier",
+      "entries": 484900,
+      "added": 1,
+      "removed": 0
+    },
+    {
+      "id": "standard",
+      "header": "Shield_Standard",
+      "kind": "tier",
+      "entries": 655303,
+      "added": 58,
+      "removed": 0
+    },
+    {
+      "id": "strict",
+      "header": "Shield_Strict",
+      "kind": "tier",
+      "entries": 3407177,
+      "added": 57,
+      "removed": 0
+    },
+    {
+      "id": "ads",
+      "header": "Shield_Ads",
+      "kind": "category",
+      "entries": 186305,
+      "added": 57,
+      "removed": 0
+    },
+    {
+      "id": "tracking",
+      "header": "Shield_Tracking",
+      "kind": "category",
+      "entries": 166387,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "id": "telemetry",
+      "header": "Shield_Telemetry",
+      "kind": "category",
+      "entries": 861,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "id": "malware",
+      "header": "Shield_Malware",
+      "kind": "category",
+      "entries": 2616665,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "id": "phishing",
+      "header": "Shield_Phishing",
+      "kind": "category",
+      "entries": 723364,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "id": "scam",
+      "header": "Shield_Scam",
+      "kind": "category",
+      "entries": 157734,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "id": "cryptojacking",
+      "header": "Shield_Cryptojacking",
+      "kind": "category",
+      "entries": 11954,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "id": "stalkerware",
+      "header": "Shield_Stalkerware",
+      "kind": "category",
+      "entries": 525,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "id": "bypass",
+      "header": "Shield_Bypass",
+      "kind": "category",
+      "entries": 9129,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "id": "dyndns",
+      "header": "Shield_DynDNS",
+      "kind": "category",
+      "entries": 1679,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "id": "shorteners",
+      "header": "Shield_Shorteners",
+      "kind": "category",
+      "entries": 4557,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "id": "gambling",
+      "header": "Shield_Gambling",
+      "kind": "category",
+      "entries": 302290,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "id": "adult_1",
+      "header": "Shield_Adult_1",
+      "kind": "category",
+      "entries": 1234786,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "id": "adult_2",
+      "header": "Shield_Adult_2",
+      "kind": "category",
+      "entries": 1233792,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "id": "adult_3",
+      "header": "Shield_Adult_3",
+      "kind": "category",
+      "entries": 1234883,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "id": "adult_4",
+      "header": "Shield_Adult_4",
+      "kind": "category",
+      "entries": 1236066,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "id": "custom",
+      "header": "Shield_Custom",
+      "kind": "custom",
+      "entries": 0,
+      "added": 0,
+      "removed": 0
+    }
+  ],
+  "sources": [
+    {
+      "id": "adaway",
+      "category": "ads",
+      "weight": 2,
+      "license": "CC-BY-3.0",
+      "state": "ok",
+      "entries": 6538,
+      "unique": 43
+    },
+    {
+      "id": "easylist_adservers",
+      "category": "ads",
+      "weight": 2,
+      "license": "CC-BY-SA-3.0",
+      "state": "ok",
+      "entries": 49357,
+      "unique": 38188
+    },
+    {
+      "id": "anudeep_adservers",
+      "category": "ads",
+      "weight": 1,
+      "license": "MIT",
+      "state": "ok",
+      "entries": 42358,
+      "unique": 10
+    },
+    {
+      "id": "blp_ads",
+      "category": "ads",
+      "weight": 1,
+      "license": "Unlicense",
+      "state": "ok",
+      "entries": 234025,
+      "unique": 149931
+    },
+    {
+      "id": "sw_ads",
+      "category": "ads",
+      "weight": 1,
+      "license": "Unlicense",
+      "state": "ok",
+      "entries": 31883,
+      "unique": 3760
+    },
+    {
+      "id": "ut1_publicite",
+      "category": "ads",
+      "weight": 1,
+      "license": "CC-BY-SA-4.0",
+      "state": "ok",
+      "entries": 4269,
+      "unique": 398
+    },
+    {
+      "id": "easyprivacy_servers",
+      "category": "tracking",
+      "weight": 2,
+      "license": "CC-BY-SA-3.0",
+      "state": "ok",
+      "entries": 7026,
+      "unique": 4471
+    },
+    {
+      "id": "blp_tracking",
+      "category": "tracking",
+      "weight": 1,
+      "license": "Unlicense",
+      "state": "ok",
+      "entries": 143876,
+      "unique": 38741
+    },
+    {
+      "id": "sw_tracking",
+      "category": "tracking",
+      "weight": 1,
+      "license": "Unlicense",
+      "state": "ok",
+      "entries": 134840,
+      "unique": 29848
+    },
+    {
+      "id": "windowsspyblocker",
+      "category": "telemetry",
+      "weight": 2,
+      "license": "MIT",
+      "state": "ok",
+      "entries": 347,
+      "unique": 347
+    },
+    {
+      "id": "perflyst",
+      "category": "telemetry",
+      "weight": 2,
+      "license": "MIT",
+      "state": "ok",
+      "entries": 590,
+      "unique": 590
+    },
+    {
+      "id": "blp_ransomware",
+      "category": "malware",
+      "weight": 2,
+      "license": "Unlicense",
+      "state": "ok",
+      "entries": 1904,
+      "unique": 3
+    },
+    {
+      "id": "sw_malware",
+      "category": "malware",
+      "weight": 1,
+      "license": "Unlicense",
+      "state": "ok",
+      "entries": 27236,
+      "unique": 5060
+    },
+    {
+      "id": "ut1_malware",
+      "category": "malware",
+      "weight": 1,
+      "license": "CC-BY-SA-4.0",
+      "state": "ok",
+      "entries": 239972,
+      "unique": 166136
+    },
+    {
+      "id": "blp_malware",
+      "category": "malware",
+      "weight": 1,
+      "license": "Unlicense",
+      "state": "ok",
+      "entries": 2655820,
+      "unique": 2558022
+    },
+    {
+      "id": "phishing_database",
+      "category": "phishing",
+      "weight": 2,
+      "license": "MIT",
+      "state": "ok",
+      "entries": 387785,
+      "unique": 378736
+    },
+    {
+      "id": "blp_phishing",
+      "category": "phishing",
+      "weight": 1,
+      "license": "Unlicense",
+      "state": "ok",
+      "entries": 190215,
+      "unique": 186306
+    },
+    {
+      "id": "ut1_phishing",
+      "category": "phishing",
+      "weight": 1,
+      "license": "CC-BY-SA-4.0",
+      "state": "ok",
+      "entries": 240482,
+      "unique": 235210
+    },
+    {
+      "id": "scamblocklist",
+      "category": "scam",
+      "weight": 2,
+      "license": "MIT",
+      "state": "ok",
+      "entries": 2148,
+      "unique": 1755
+    },
+    {
+      "id": "blp_scam",
+      "category": "scam",
+      "weight": 1,
+      "license": "Unlicense",
+      "state": "ok",
+      "entries": 8527,
+      "unique": 2132
+    },
+    {
+      "id": "blp_fraud",
+      "category": "scam",
+      "weight": 1,
+      "license": "Unlicense",
+      "state": "ok",
+      "entries": 256268,
+      "unique": 255985
+    },
+    {
+      "id": "sw_scam",
+      "category": "scam",
+      "weight": 1,
+      "license": "Unlicense",
+      "state": "ok",
+      "entries": 6188,
+      "unique": 157
+    },
+    {
+      "id": "nocoin",
+      "category": "cryptojacking",
+      "weight": 2,
+      "license": "MIT",
+      "state": "ok",
+      "entries": 312,
+      "unique": 91
+    },
+    {
+      "id": "easyprivacy_mining",
+      "category": "cryptojacking",
+      "weight": 2,
+      "license": "CC-BY-SA-3.0",
+      "state": "ok",
+      "entries": 138,
+      "unique": 20
+    },
+    {
+      "id": "blp_crypto",
+      "category": "cryptojacking",
+      "weight": 1,
+      "license": "Unlicense",
+      "state": "ok",
+      "entries": 1272,
+      "unique": 475
+    },
+    {
+      "id": "ut1_cryptojacking",
+      "category": "cryptojacking",
+      "weight": 1,
+      "license": "CC-BY-SA-4.0",
+      "state": "ok",
+      "entries": 11490,
+      "unique": 10480
+    },
+    {
+      "id": "ut1_stalkerware",
+      "category": "stalkerware",
+      "weight": 2,
+      "license": "CC-BY-SA-4.0",
+      "state": "ok",
+      "entries": 525,
+      "unique": 525
+    },
+    {
+      "id": "ut1_doh",
+      "category": "bypass",
+      "weight": 2,
+      "license": "CC-BY-SA-4.0",
+      "state": "ok",
+      "entries": 2996,
+      "unique": 2992
+    },
+    {
+      "id": "ut1_vpn",
+      "category": "bypass",
+      "weight": 1,
+      "license": "CC-BY-SA-4.0",
+      "state": "ok",
+      "entries": 6146,
+      "unique": 6142
+    },
+    {
+      "id": "ut1_dyndns",
+      "category": "dyndns",
+      "weight": 1,
+      "license": "CC-BY-SA-4.0",
+      "state": "ok",
+      "entries": 2077,
+      "unique": 2077
+    },
+    {
+      "id": "ut1_shortener",
+      "category": "shorteners",
+      "weight": 1,
+      "license": "CC-BY-SA-4.0",
+      "state": "ok",
+      "entries": 4562,
+      "unique": 4562
+    },
+    {
+      "id": "ut1_gambling",
+      "category": "gambling",
+      "weight": 1,
+      "license": "CC-BY-SA-4.0",
+      "state": "ok",
+      "entries": 47547,
+      "unique": 23450
+    },
+    {
+      "id": "blp_gambling",
+      "category": "gambling",
+      "weight": 1,
+      "license": "Unlicense",
+      "state": "ok",
+      "entries": 278856,
+      "unique": 254759
+    },
+    {
+      "id": "ut1_adult",
+      "category": "adult",
+      "weight": 1,
+      "license": "CC-BY-SA-4.0",
+      "state": "ok",
+      "entries": 4591362,
+      "unique": 4005179
+    },
+    {
+      "id": "blp_porn",
+      "category": "adult",
+      "weight": 1,
+      "license": "Unlicense",
+      "state": "ok",
+      "entries": 953393,
+      "unique": 367210
+    }
+  ],
+  "removed_by_safety_filters": {
+    "public_suffix": 648
+  },
+  "warnings": []
+}
