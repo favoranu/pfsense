@@ -4,3 +4,4 @@
 # Pushing a change to main rebuilds the lists right away.
 *.push.apple.com
 *.apple-dns.net
+*.safebrowsing.apple
