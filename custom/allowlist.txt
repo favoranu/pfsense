@@ -2,3 +2,5 @@
 # A plain entry removes that exact domain. Prefix it with "*." to also remove
 # every listed subdomain, for example "*.example.com".
 # Pushing a change to main rebuilds the lists right away.
+*.push.apple.com
+*.apple-dns.net

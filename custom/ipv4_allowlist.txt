@@ -2,3 +2,4 @@
 # line, for example "203.0.113.7" or "198.51.100.0/24". A listed network that
 # overlaps one of these is trimmed around it.
 # Pushing a change to main rebuilds the lists right away.
+17.0.0.0/8
