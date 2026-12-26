@@ -1,0 +1,8 @@
+# Title: Favoranu Shield - Shield_Custom
+# Description: Your own domains from custom/blocklist.txt
+# Homepage: https://github.com/favoranu/pfsense
+# License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Sources and their licenses: NOTICE.md
+# Updated: 2026-12-26 13:30 UTC
+# Entries: 0
+# Format: one domain per line. Use pfBlockerNG DNSBL with Wildcard Blocking (TLD).
+#
