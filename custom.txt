@@ -1,0 +1,8 @@
+# Title: Favoranu Shield IPv4 - ShieldIP_Custom
+# Description: Your own entries from custom/ipv4_blocklist.txt
+# Homepage: https://github.com/favoranu/pfsense
+# License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Sources and their licenses: NOTICE.md
+# Updated: 2026-12-26 13:50 UTC
+# Entries: 0 (0 addresses)
+# Format: one IPv4 address or CIDR network per line, for pfBlockerNG IP > IPv4.
+#
