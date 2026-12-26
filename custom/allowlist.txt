@@ -43,8 +43,10 @@ device-metrics-us.amazon.com
 *.pluto.tv
 *.paramountplus.com
 *.cbsi.com
-tags.tiqcdn.com
-cbsinteractive.hb.omtrdc.net
 *.dai.google.com
 imasdk.googleapis.com
-pubads.g.doubleclick.net
+# Paramount+ also needs pubads.g.doubleclick.net, tags.tiqcdn.com and
+# cbsinteractive.hb.omtrdc.net. Their parent domains (doubleclick.net,
+# tiqcdn.com, omtrdc.net) stay blocked for everyone, and wildcard blocking
+# covers their subdomains, so add those three to pfBlockerNG's own DNSBL
+# Whitelist on the firewall instead.
