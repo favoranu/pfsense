@@ -5,3 +5,46 @@
 *.push.apple.com
 *.apple-dns.net
 *.safebrowsing.apple
+
+# Netflix: app, sign-in, artwork and the video CDN (nflxvideo.net was being
+# blocked as phishing, which stops playback).
+*.netflix.com
+*.netflix.net
+*.nflxvideo.net
+*.nflximg.net
+*.nflximg.com
+*.nflxext.com
+*.nflxso.net
+
+# Amazon Prime Video: app, video delivery, and the Amazon device logging
+# hosts that Prime Video and Fire TV stop working without.
+*.primevideo.com
+*.amazonvideo.com
+*.aiv-cdn.net
+*.aiv-delivery.net
+*.pv-cdn.net
+*.media-amazon.com
+fls-na.amazon.com
+unagi-na.amazon.com
+device-metrics-us.amazon.com
+
+# Peacock, Xfinity Stream and Xumo, plus FreeWheel, the ad server they use to
+# insert ad breaks, and Conviva, which their players check during playback.
+*.peacocktv.com
+*.xfinity.com
+*.xumo.com
+*.xumo.tv
+*.fwmrm.net
+*.freewheel.tv
+*.conviva.com
+
+# Pluto TV and Paramount+, plus Google's ad insertion hosts their players
+# need before a stream will start.
+*.pluto.tv
+*.paramountplus.com
+*.cbsi.com
+tags.tiqcdn.com
+cbsinteractive.hb.omtrdc.net
+*.dai.google.com
+imasdk.googleapis.com
+pubads.g.doubleclick.net
