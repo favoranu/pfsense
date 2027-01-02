@@ -1,0 +1,1397 @@
+[
+ {
+  "date": "2027-01-02 07:16 UTC",
+  "changes": {
+   "lite": {
+    "added": 2632,
+    "removed": 2080
+   },
+   "standard": {
+    "added": 6360,
+    "removed": 5600
+   },
+   "strict": {
+    "added": 7554,
+    "removed": 8546
+   },
+   "attackers": {
+    "added": 4670,
+    "removed": 4331
+   },
+   "c2": {
+    "added": 10013,
+    "removed": 10602
+   },
+   "scanners": {
+    "added": 30,
+    "removed": 22
+   },
+   "tor": {
+    "added": 2,
+    "removed": 3
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 32,
+    "removed": 33
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2027-01-01 20:35 UTC",
+  "changes": {
+   "lite": {
+    "added": 95,
+    "removed": 66
+   },
+   "standard": {
+    "added": 348,
+    "removed": 231
+   },
+   "strict": {
+    "added": 1648,
+    "removed": 1243
+   },
+   "attackers": {
+    "added": 1582,
+    "removed": 1157
+   },
+   "c2": {
+    "added": 400,
+    "removed": 278
+   },
+   "scanners": {
+    "added": 28,
+    "removed": 21
+   },
+   "tor": {
+    "added": 6,
+    "removed": 4
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 43,
+    "removed": 47
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2027-01-01 07:43 UTC",
+  "changes": {
+   "lite": {
+    "added": 2861,
+    "removed": 2446
+   },
+   "standard": {
+    "added": 5982,
+    "removed": 5742
+   },
+   "strict": {
+    "added": 10182,
+    "removed": 9269
+   },
+   "attackers": {
+    "added": 5097,
+    "removed": 4866
+   },
+   "c2": {
+    "added": 12143,
+    "removed": 12852
+   },
+   "scanners": {
+    "added": 8,
+    "removed": 26
+   },
+   "tor": {
+    "added": 6,
+    "removed": 2
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 42,
+    "removed": 35
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-31 20:17 UTC",
+  "changes": {
+   "lite": {
+    "added": 124,
+    "removed": 42
+   },
+   "standard": {
+    "added": 325,
+    "removed": 218
+   },
+   "strict": {
+    "added": 1378,
+    "removed": 1165
+   },
+   "attackers": {
+    "added": 1287,
+    "removed": 1018
+   },
+   "c2": {
+    "added": 524,
+    "removed": 308
+   },
+   "scanners": {
+    "added": 12,
+    "removed": 18
+   },
+   "tor": {
+    "added": 1,
+    "removed": 6
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 33,
+    "removed": 36
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-31 07:30 UTC",
+  "changes": {
+   "lite": {
+    "added": 2608,
+    "removed": 2393
+   },
+   "standard": {
+    "added": 6317,
+    "removed": 5551
+   },
+   "strict": {
+    "added": 9186,
+    "removed": 9359
+   },
+   "attackers": {
+    "added": 4595,
+    "removed": 4626
+   },
+   "c2": {
+    "added": 11894,
+    "removed": 12337
+   },
+   "scanners": {
+    "added": 6,
+    "removed": 14
+   },
+   "tor": {
+    "added": 1,
+    "removed": 4
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 38,
+    "removed": 40
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-30 19:57 UTC",
+  "changes": {
+   "lite": {
+    "added": 511,
+    "removed": 286
+   },
+   "standard": {
+    "added": 640,
+    "removed": 350
+   },
+   "strict": {
+    "added": 1798,
+    "removed": 1158
+   },
+   "attackers": {
+    "added": 1949,
+    "removed": 1340
+   },
+   "c2": {
+    "added": 797,
+    "removed": 499
+   },
+   "scanners": {
+    "added": 65,
+    "removed": 3
+   },
+   "tor": {
+    "added": 10,
+    "removed": 4
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 42,
+    "removed": 40
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-30 07:25 UTC",
+  "changes": {
+   "lite": {
+    "added": 2925,
+    "removed": 2550
+   },
+   "standard": {
+    "added": 6697,
+    "removed": 6735
+   },
+   "strict": {
+    "added": 9815,
+    "removed": 8917
+   },
+   "attackers": {
+    "added": 4542,
+    "removed": 4854
+   },
+   "c2": {
+    "added": 11833,
+    "removed": 11187
+   },
+   "scanners": {
+    "added": 10,
+    "removed": 16
+   },
+   "tor": {
+    "added": 0,
+    "removed": 4
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 47,
+    "removed": 44
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-29 20:31 UTC",
+  "changes": {
+   "lite": {
+    "added": 146,
+    "removed": 48
+   },
+   "standard": {
+    "added": 302,
+    "removed": 227
+   },
+   "strict": {
+    "added": 2159,
+    "removed": 1337
+   },
+   "attackers": {
+    "added": 1326,
+    "removed": 1032
+   },
+   "c2": {
+    "added": 1037,
+    "removed": 637
+   },
+   "scanners": {
+    "added": 49,
+    "removed": 20
+   },
+   "tor": {
+    "added": 4,
+    "removed": 5
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 34,
+    "removed": 38
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-29 07:46 UTC",
+  "changes": {
+   "lite": {
+    "added": 2660,
+    "removed": 2625
+   },
+   "standard": {
+    "added": 6030,
+    "removed": 5844
+   },
+   "strict": {
+    "added": 7617,
+    "removed": 8443
+   },
+   "attackers": {
+    "added": 3713,
+    "removed": 4055
+   },
+   "c2": {
+    "added": 11218,
+    "removed": 11210
+   },
+   "scanners": {
+    "added": 21,
+    "removed": 17
+   },
+   "tor": {
+    "added": 4,
+    "removed": 0
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 45,
+    "removed": 48
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-28 23:04 UTC",
+  "changes": {
+   "lite": {
+    "added": 253,
+    "removed": 68
+   },
+   "standard": {
+    "added": 483,
+    "removed": 190
+   },
+   "strict": {
+    "added": 1311,
+    "removed": 1153
+   },
+   "attackers": {
+    "added": 1243,
+    "removed": 1115
+   },
+   "c2": {
+    "added": 361,
+    "removed": 291
+   },
+   "scanners": {
+    "added": 22,
+    "removed": 49
+   },
+   "tor": {
+    "added": 5,
+    "removed": 3
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 46,
+    "removed": 46
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-28 07:31 UTC",
+  "changes": {
+   "lite": {
+    "added": 2953,
+    "removed": 2865
+   },
+   "standard": {
+    "added": 5818,
+    "removed": 5873
+   },
+   "strict": {
+    "added": 8241,
+    "removed": 7637
+   },
+   "attackers": {
+    "added": 4218,
+    "removed": 4441
+   },
+   "c2": {
+    "added": 11064,
+    "removed": 10990
+   },
+   "scanners": {
+    "added": 58,
+    "removed": 7
+   },
+   "tor": {
+    "added": 2,
+    "removed": 3
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 38,
+    "removed": 42
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-27 22:41 UTC",
+  "changes": {
+   "lite": {
+    "added": 30,
+    "removed": 77
+   },
+   "standard": {
+    "added": 284,
+    "removed": 119
+   },
+   "strict": {
+    "added": 894,
+    "removed": 756
+   },
+   "attackers": {
+    "added": 882,
+    "removed": 680
+   },
+   "c2": {
+    "added": 296,
+    "removed": 183
+   },
+   "scanners": {
+    "added": 3,
+    "removed": 1
+   },
+   "tor": {
+    "added": 4,
+    "removed": 3
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 27,
+    "removed": 22
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-27 14:03 UTC",
+  "changes": {
+   "lite": {
+    "added": 291,
+    "removed": 51
+   },
+   "standard": {
+    "added": 505,
+    "removed": 134
+   },
+   "strict": {
+    "added": 1519,
+    "removed": 733
+   },
+   "attackers": {
+    "added": 786,
+    "removed": 377
+   },
+   "c2": {
+    "added": 910,
+    "removed": 638
+   },
+   "scanners": {
+    "added": 4,
+    "removed": 5
+   },
+   "tor": {
+    "added": 0,
+    "removed": 1
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 30,
+    "removed": 35
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-27 06:41 UTC",
+  "changes": {
+   "lite": {
+    "added": 3502,
+    "removed": 2630
+   },
+   "standard": {
+    "added": 6433,
+    "removed": 6219
+   },
+   "strict": {
+    "added": 6798,
+    "removed": 7395
+   },
+   "attackers": {
+    "added": 4134,
+    "removed": 4120
+   },
+   "c2": {
+    "added": 9661,
+    "removed": 10181
+   },
+   "scanners": {
+    "added": 7,
+    "removed": 42
+   },
+   "tor": {
+    "added": 2,
+    "removed": 3
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 43,
+    "removed": 41
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-26 22:30 UTC",
+  "changes": {
+   "lite": {
+    "added": 40,
+    "removed": 240
+   },
+   "standard": {
+    "added": 389,
+    "removed": 323
+   },
+   "strict": {
+    "added": 1387,
+    "removed": 1602
+   },
+   "attackers": {
+    "added": 1135,
+    "removed": 1023
+   },
+   "c2": {
+    "added": 636,
+    "removed": 738
+   },
+   "scanners": {
+    "added": 52,
+    "removed": 3
+   },
+   "tor": {
+    "added": 3,
+    "removed": 5
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 36,
+    "removed": 36
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-26 13:50 UTC",
+  "changes": {
+   "lite": {
+    "added": 293,
+    "removed": 59
+   },
+   "standard": {
+    "added": 488,
+    "removed": 183
+   },
+   "strict": {
+    "added": 1004,
+    "removed": 972
+   },
+   "attackers": {
+    "added": 914,
+    "removed": 736
+   },
+   "c2": {
+    "added": 347,
+    "removed": 381
+   },
+   "scanners": {
+    "added": 4,
+    "removed": 16
+   },
+   "tor": {
+    "added": 5,
+    "removed": 3
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 35,
+    "removed": 37
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-26 06:48 UTC",
+  "changes": {
+   "lite": {
+    "added": 3009,
+    "removed": 2636
+   },
+   "standard": {
+    "added": 6511,
+    "removed": 6121
+   },
+   "strict": {
+    "added": 8752,
+    "removed": 7506
+   },
+   "attackers": {
+    "added": 4819,
+    "removed": 4293
+   },
+   "c2": {
+    "added": 11275,
+    "removed": 11114
+   },
+   "scanners": {
+    "added": 7,
+    "removed": 14
+   },
+   "tor": {
+    "added": 4,
+    "removed": 8
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 36,
+    "removed": 32
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-25 19:05 UTC",
+  "changes": {
+   "lite": {
+    "added": 293,
+    "removed": 143
+   },
+   "standard": {
+    "added": 640,
+    "removed": 155
+   },
+   "strict": {
+    "added": 1677,
+    "removed": 1127
+   },
+   "attackers": {
+    "added": 1576,
+    "removed": 793
+   },
+   "c2": {
+    "added": 639,
+    "removed": 598
+   },
+   "scanners": {
+    "added": 45,
+    "removed": 8
+   },
+   "tor": {
+    "added": 2,
+    "removed": 2
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 34,
+    "removed": 35
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-25 07:08 UTC",
+  "changes": {
+   "lite": {
+    "added": 2695,
+    "removed": 2626
+   },
+   "standard": {
+    "added": 5749,
+    "removed": 5559
+   },
+   "strict": {
+    "added": 8040,
+    "removed": 8419
+   },
+   "attackers": {
+    "added": 3844,
+    "removed": 4282
+   },
+   "c2": {
+    "added": 12079,
+    "removed": 12285
+   },
+   "scanners": {
+    "added": 10,
+    "removed": 54
+   },
+   "tor": {
+    "added": 1,
+    "removed": 0
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 44,
+    "removed": 45
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-24 23:17 UTC",
+  "changes": {
+   "lite": {
+    "added": 25,
+    "removed": 32
+   },
+   "standard": {
+    "added": 296,
+    "removed": 105
+   },
+   "strict": {
+    "added": 1205,
+    "removed": 781
+   },
+   "attackers": {
+    "added": 1172,
+    "removed": 641
+   },
+   "c2": {
+    "added": 434,
+    "removed": 320
+   },
+   "scanners": {
+    "added": 14,
+    "removed": 2
+   },
+   "tor": {
+    "added": 1,
+    "removed": 3
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 43,
+    "removed": 39
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-24 14:30 UTC",
+  "changes": {
+   "lite": {
+    "added": 1688,
+    "removed": 1431
+   },
+   "standard": {
+    "added": 3385,
+    "removed": 2862
+   },
+   "strict": {
+    "added": 2259,
+    "removed": 1358
+   },
+   "attackers": {
+    "added": 2386,
+    "removed": 1425
+   },
+   "c2": {
+    "added": 296,
+    "removed": 314
+   },
+   "scanners": {
+    "added": 29,
+    "removed": 1
+   },
+   "tor": {
+    "added": 2,
+    "removed": 6
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 30,
+    "removed": 42
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-24 06:51 UTC",
+  "changes": {
+   "lite": {
+    "added": 2938,
+    "removed": 2563
+   },
+   "standard": {
+    "added": 6133,
+    "removed": 6175
+   },
+   "strict": {
+    "added": 7860,
+    "removed": 9022
+   },
+   "attackers": {
+    "added": 4633,
+    "removed": 5844
+   },
+   "c2": {
+    "added": 11647,
+    "removed": 11702
+   },
+   "scanners": {
+    "added": 19,
+    "removed": 6
+   },
+   "tor": {
+    "added": 1,
+    "removed": 1
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 41,
+    "removed": 37
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-23 23:34 UTC",
+  "changes": {
+   "lite": {
+    "added": 225,
+    "removed": 33
+   },
+   "standard": {
+    "added": 302,
+    "removed": 82
+   },
+   "strict": {
+    "added": 1116,
+    "removed": 811
+   },
+   "attackers": {
+    "added": 1076,
+    "removed": 689
+   },
+   "c2": {
+    "added": 443,
+    "removed": 313
+   },
+   "scanners": {
+    "added": 28,
+    "removed": 44
+   },
+   "tor": {
+    "added": 1,
+    "removed": 2
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 34,
+    "removed": 31
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-23 14:28 UTC",
+  "changes": {
+   "lite": {
+    "added": 229,
+    "removed": 27
+   },
+   "standard": {
+    "added": 455,
+    "removed": 202
+   },
+   "strict": {
+    "added": 944,
+    "removed": 790
+   },
+   "attackers": {
+    "added": 917,
+    "removed": 634
+   },
+   "c2": {
+    "added": 338,
+    "removed": 320
+   },
+   "scanners": {
+    "added": 7,
+    "removed": 0
+   },
+   "tor": {
+    "added": 1,
+    "removed": 0
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 37,
+    "removed": 34
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-23 06:40 UTC",
+  "changes": {
+   "lite": {
+    "added": 3214,
+    "removed": 2537
+   },
+   "standard": {
+    "added": 6194,
+    "removed": 5700
+   },
+   "strict": {
+    "added": 8517,
+    "removed": 8490
+   },
+   "attackers": {
+    "added": 4660,
+    "removed": 5329
+   },
+   "c2": {
+    "added": 12602,
+    "removed": 11627
+   },
+   "scanners": {
+    "added": 23,
+    "removed": 4
+   },
+   "tor": {
+    "added": 3,
+    "removed": 2
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 38,
+    "removed": 37
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-22 23:36 UTC",
+  "changes": {
+   "lite": {
+    "added": 55,
+    "removed": 200
+   },
+   "standard": {
+    "added": 295,
+    "removed": 493
+   },
+   "strict": {
+    "added": 3786,
+    "removed": 3563
+   },
+   "attackers": {
+    "added": 8533,
+    "removed": 3442
+   },
+   "c2": {
+    "added": 3366,
+    "removed": 718
+   },
+   "scanners": {
+    "added": 295,
+    "removed": 206
+   },
+   "tor": {
+    "added": 2,
+    "removed": 2
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 51,
+    "removed": 48
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-22 14:41 UTC",
+  "changes": {
+   "lite": {
+    "added": 3002,
+    "removed": 2527
+   },
+   "standard": {
+    "added": 6633,
+    "removed": 5656
+   },
+   "strict": {
+    "added": 7218,
+    "removed": 7988
+   },
+   "attackers": {
+    "added": 10879,
+    "removed": 6412
+   },
+   "c2": {
+    "added": 4902,
+    "removed": 6118
+   },
+   "scanners": {
+    "added": 24,
+    "removed": 34
+   },
+   "tor": {
+    "added": 3,
+    "removed": 2
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 33,
+    "removed": 33
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-22 01:03 UTC",
+  "changes": {
+   "lite": {
+    "added": 4,
+    "removed": 142
+   },
+   "standard": {
+    "added": 6,
+    "removed": 44
+   },
+   "strict": {
+    "added": 5,
+    "removed": 2
+   },
+   "attackers": {
+    "added": 5,
+    "removed": 3
+   },
+   "c2": {
+    "added": 0,
+    "removed": 0
+   },
+   "scanners": {
+    "added": 24,
+    "removed": 1
+   },
+   "tor": {
+    "added": 0,
+    "removed": 0
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 32,
+    "removed": 32
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-22 00:42 UTC",
+  "changes": {
+   "lite": {
+    "added": 571,
+    "removed": 39
+   },
+   "standard": {
+    "added": 644,
+    "removed": 69
+   },
+   "strict": {
+    "added": 4336,
+    "removed": 3296
+   },
+   "attackers": {
+    "added": 582,
+    "removed": 553
+   },
+   "c2": {
+    "added": 8123,
+    "removed": 5851
+   },
+   "scanners": {
+    "added": 19,
+    "removed": 39
+   },
+   "tor": {
+    "added": 4,
+    "removed": 2
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 25,
+    "removed": 41
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-21 16:20 UTC",
+  "changes": {
+   "lite": {
+    "added": 167,
+    "removed": 51
+   },
+   "standard": {
+    "added": 280,
+    "removed": 224
+   },
+   "strict": {
+    "added": 937,
+    "removed": 778
+   },
+   "attackers": {
+    "added": 829,
+    "removed": 779
+   },
+   "c2": {
+    "added": 251,
+    "removed": 151
+   },
+   "scanners": {
+    "added": 11,
+    "removed": 0
+   },
+   "tor": {
+    "added": 4,
+    "removed": 2
+   },
+   "proxies": {
+    "added": 0,
+    "removed": 0
+   },
+   "doh": {
+    "added": 46,
+    "removed": 52
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-21 06:23 UTC",
+  "changes": {
+   "lite": {
+    "added": 52135,
+    "removed": 0
+   },
+   "standard": {
+    "added": 83894,
+    "removed": 0
+   },
+   "strict": {
+    "added": 244073,
+    "removed": 0
+   },
+   "attackers": {
+    "added": 110079,
+    "removed": 0
+   },
+   "c2": {
+    "added": 116220,
+    "removed": 0
+   },
+   "scanners": {
+    "added": 49056,
+    "removed": 0
+   },
+   "tor": {
+    "added": 739,
+    "removed": 0
+   },
+   "proxies": {
+    "added": 1192,
+    "removed": 0
+   },
+   "doh": {
+    "added": 1342,
+    "removed": 0
+   },
+   "custom": {
+    "added": 0,
+    "removed": 0
+   }
+  }
+ }
+]
